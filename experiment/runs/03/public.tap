@@ -1,0 +1,82 @@
+TAP version 13
+# Subtest: identity makes a fresh copy, and every effect preserves alpha and source
+ok 1 - identity makes a fresh copy, and every effect preserves alpha and source
+  ---
+  duration_ms: 3.627666
+  type: 'test'
+  ...
+# Subtest: exhaustively check byte/cutoff, byte/brightness and four-level boundaries
+ok 2 - exhaustively check byte/cutoff, byte/brightness and four-level boundaries
+  ---
+  duration_ms: 8.567875
+  type: 'test'
+  ...
+# Subtest: all luma values interpolate endpoint colors with nearest rounding
+ok 3 - all luma values interpolate endpoint colors with nearest rounding
+  ---
+  duration_ms: 0.999792
+  type: 'test'
+  ...
+# Subtest: fixed-point luma matches an independent weighted calculation, including ties
+ok 4 - fixed-point luma matches an independent weighted calculation, including ties
+  ---
+  duration_ms: 4.333333
+  type: 'test'
+  ...
+# Subtest: ordered dither produces exactly the expected count of highlights per 4×4 tile
+ok 5 - ordered dither produces exactly the expected count of highlights per 4×4 tile
+  ---
+  duration_ms: 1.672209
+  type: 'test'
+  ...
+# Subtest: crop precedes left-edge nearest sampling and keeps non-square aspect when requested
+ok 6 - crop precedes left-edge nearest sampling and keeps non-square aspect when requested
+  ---
+  duration_ms: 3.877875
+  type: 'test'
+  ...
+# Subtest: reject invalid RGBA inputs and options before allocation
+ok 7 - reject invalid RGBA inputs and options before allocation
+  ---
+  duration_ms: 0.357
+  type: 'test'
+  ...
+# Subtest: RI01 is little endian and carries the same validated settings as JavaScript
+ok 8 - RI01 is little endian and carries the same validated settings as JavaScript
+  ---
+  duration_ms: 0.1495
+  type: 'test'
+  ...
+# Subtest: async strips exactly match synchronous output and support cancellation
+ok 9 - async strips exactly match synchronous output and support cancellation
+  ---
+  duration_ms: 21.250833
+  type: 'test'
+  ...
+# Subtest: the offline source explorer contains the exact .rt kernel source
+ok 10 - the offline source explorer contains the exact .rt kernel source
+  ---
+  duration_ms: 0.886667
+  type: 'test'
+  ...
+# Subtest: compare reports the differing pixel and channel
+ok 11 - compare reports the differing pixel and channel
+  ---
+  duration_ms: 0.125542
+  type: 'test'
+  ...
+# Subtest: per-pixel explanations reproduce every transformed byte after geometry
+ok 12 - per-pixel explanations reproduce every transformed byte after geometry
+  ---
+  duration_ms: 8.567
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 99.4285

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 230 156" fill="none" stroke="#262941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <title>Ouroboros turning back the clock</title>
+  <path fill="#fff0ce" d="M113 22a56 56 0 1 0 .1 0z"/>
+  <path d="M116 28a51 51 0 1 1-10 1" stroke-width="35"/>
+  <path d="M116 28a51 51 0 1 1-10 1" stroke="#8881f4" stroke-width="27"/>
+  <path d="M156 47a51 51 0 1 1-92 28" stroke-width="9" stroke-dasharray="2 17" stroke="#5048b3"/>
+  <path d="M76 57Q69 21 103 12l28 4q12 7 9 21l-18 9q-24 0-28 14" fill="#8881f4"/>
+  <path d="M142 31l-15 5h-9m12-10h1"/>
+  <circle cx="104" cy="29" r="10" fill="#ffed9a"/><circle cx="108" cy="30" r="5" fill="#262941" stroke="none"/>
+  <path d="M115 57v22l17 9" stroke-width="5"/>
+  <circle cx="115" cy="79" r="4" fill="#262941"/>
+  <path d="m40 63-15 14 15 15M22 63 7 77l15 15m176-29-15 14 15 15m19-29-15 14 15 15" stroke-width="6"/>
+</svg>

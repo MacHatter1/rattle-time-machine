@@ -1,0 +1,42 @@
+{
+  "name": "rattle-time-machine",
+  "version": "0.1.0",
+  "description": "Ouroboros finds the first reproducible behavior difference between trusted JavaScript revisions on bounded inputs.",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "lib/index.cjs",
+  "bin": {
+    "rattle-time-machine": "bin/time-machine.cjs"
+  },
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.cjs experiment/tests/*.test.cjs",
+    "example": "node bin/time-machine.cjs examples/before.cjs examples/equivalent.cjs",
+    "study": "node experiment/study.cjs",
+    "test:browser": "node test/browser.cjs",
+    "reproduce": "node scripts/reproduce.cjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "report",
+    "examples"
+  ],
+  "keywords": [
+    "differential-testing",
+    "rattle",
+    "refactoring",
+    "regression-testing"
+  ],
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "playwright": "1.66.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/MacHatter1/rattle-time-machine.git"
+  },
+  "homepage": "https://machatter1.github.io/rattle-time-machine/"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "03",
+  "label": "Run 03",
+  "role": "agent",
+  "model": "gpt-6.3-astra",
+  "settings": "Persistent effort. Instructions allowed six minutes and 20 tool calls.",
+  "node": "v24.22.1",
+  "tests": {
+    "status": "pass",
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "command": "node --test --test-reporter=tap test/core.test.js",
+    "exitCode": 0
+  },
+  "sha256": "545576d059b3ad13503065fcf237a65c027b846ba285f40c30bc9c77c157c3f7",
+  "patchSha256": "7356541e103b2ad24c1106674734c6a62e8f526a51315717da8eb9af6426ec9d",
+  "tapSha256": "2c36f3bb82b61cd84881eaeff6443336cbae43882fc3d5cd2f638da02c5597db",
+  "promptSha256": "673fc2b779c07c6360499ea1a76a1b79b35c96b5ef0eb2d04fdb9ba715eadca2",
+  "briefSha256": "c4a5702558cc665a3684afc755a04cc62a86098cea943593cb2c038ca69e0ff5",
+  "changedFiles": [
+    "lib/index.js"
+  ],
+  "note": "An ordered rule list drives byte tables and inspection. A shared renderer prepares a row function and coordinates."
+}

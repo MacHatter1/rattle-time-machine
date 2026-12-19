@@ -1,0 +1,894 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-p2r0kq+fliseKN62l1M22QhE4CwBWkrqBck2Tgq2xps='; script-src 'sha256-VJOXHDKja+kgGL/Ur6S7jgQddNLUmvRG/l0S0QgFlVE='; img-src data:">
+<title>Ouroboros · Rattle Time Machine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%23262941%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23d2dff8%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23fff0ce%22%20d%3D%22M113%2022a56%2056%200%201%200%20.1%200z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%2028a51%2051%200%201%201-10%201%22%20stroke-width%3D%2235%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%2028a51%2051%200%201%201-10%201%22%20stroke%3D%22%238881f4%22%20stroke-width%3D%2227%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M156%2047a51%2051%200%201%201-92%2028%22%20stroke-width%3D%229%22%20stroke-dasharray%3D%222%2017%22%20stroke%3D%22%235048b3%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M76%2057Q69%2021%20103%2012l28%204q12%207%209%2021l-18%209q-24%200-28%2014%22%20fill%3D%22%238881f4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M142%2031l-15%205h-9m12-10h1%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22104%22%20cy%3D%2229%22%20r%3D%2210%22%20fill%3D%22%23ffed9a%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23262941%22%20stroke%3D%22none%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M115%2057v22l17%209%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2279%22%20r%3D%224%22%20fill%3D%22%23262941%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m40%2063-15%2014%2015%2015M22%2063%207%2077l15%2015m176-29-15%2014%2015%2015m19-29-15%2014%2015%2015%22%20stroke-width%3D%226%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>:root{
+  --paper:#f6f5ef; --white:#fffefa; --ink:#222722; --muted:#5e645f; --line:#d7d9d0;
+  --accent:#bc3c1c; --accent-soft:#ffede4; --green:#146757; --green-soft:#dff2e9; --yellow:#805511; --sand:#fff0c4;
+  --mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p,pre,dd,dl{margin:0}
+h1,h2,h3,h4{line-height:1.2;font-weight:640;letter-spacing:-.032em;text-wrap:balance}
+h1{font:normal clamp(36px,4.1vw,61px)/1.05 Georgia,serif;letter-spacing:-.048em;margin:9px 0 13px}
+h2{font-size:21px}
+h3{font-size:18px}
+h4{font-size:15px}
+samp,code,pre{font-family:var(--mono);font-size:12px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;tab-size:3}
+button{border:0;font:inherit;background:transparent;color:inherit;cursor:pointer;padding:0}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #1464ac;outline-offset:3px}
+button:hover:not(:disabled){color:var(--accent)}
+button svg{stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round;width:17px;height:17px;flex:none}
+.sr,.jump:not(:focus){position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.wrap{width:min(1180px,90%);margin:0 auto}
+header{border-bottom:1px solid var(--line);background:var(--white)}
+.top,.brand,.actions,.spread,.legend,.legend span,.dialog-bar,footer,.tag,.tools,.statement,.code-title,.group-title,.title-group,.row-label{display:flex;align-items:center}
+.top,.spread,.dialog-bar,footer,.code-title,.group-title{justify-content:space-between;gap:14px}
+.top{height:70px}
+.brand{gap:10px;letter-spacing:-.04em;font-weight:680;font-size:20px}
+.actions,.tools{gap:18px}
+.actions button,.tools button,.solid,.copy,.outline,.dialog-bar button,.go{display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:13px;font-weight:600;line-height:1.3;padding:9px;border-radius:7px}
+.actions button.solid,.solid{background:var(--ink);color:white;padding:10px 14px}
+.actions button.solid:hover,.solid:hover:not(:disabled){background:#384135;color:white}
+.intro{display:flex;align-items:center;justify-content:space-between;gap:36px;padding:39px 0 37px}
+.intro>div{min-width:0;overflow-wrap:anywhere}
+.eyebrow,.thead,.section-label,.small-title,dt{font:600 10.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.075em;color:var(--muted)}
+.eyebrow{color:var(--accent);font-size:11px}
+#subtitle{color:#50584f;max-width:63ch;font-size:16px;line-height:1.55}
+#counts{display:flex;gap:24px;justify-content:flex-end;flex:none}
+#counts div{display:flex;flex-direction:column-reverse;border-left:1px solid #ced1c7;padding-left:22px;gap:6px;min-width:100px}
+#counts dt{font-size:10px}
+#counts dd{font-size:37px;font-weight:540;letter-spacing:-.055em;line-height:1.1}
+#counts small{font-size:21px;color:var(--muted);font-weight:450}
+.legend{font-size:12px;gap:17px;font-weight:500;color:#565c53}
+.legend span{gap:6px}
+i{display:inline-block;width:11px;height:11px;border-radius:3px;flex:none}
+.same{--tone:var(--green);--bg:var(--green-soft);--fill:#27816c}
+.different{--tone:#ab3719;--bg:var(--accent-soft);--fill:#e14d29}
+.inconclusive{--tone:var(--yellow);--bg:var(--sand);--fill:#c48a25}
+i.same,i.different{background:var(--fill)}
+i.inconclusive{background:repeating-linear-gradient(135deg,var(--fill),var(--fill) 2px,#fce3b3 2px,#fce3b3 4px)}
+#runs{margin-top:14px;border:1px solid #d2d5cb;border-radius:12px;overflow:hidden;background:var(--white)}
+.thead,.run{display:grid;grid-template-columns:minmax(156px,1.6fr) minmax(112px,1fr) minmax(160px,2fr) minmax(85px,.9fr) minmax(105px,.9fr) minmax(106px,1fr) 16px;gap:15px;padding:0 19px;align-items:center}
+.thead{height:39px;letter-spacing:.055em;background:#eceee6}
+.run{min-height:56px;padding-block:10px;width:100%;position:relative;text-align:left;font-size:13px;border-top:1px solid #e2e4dd}
+.run:focus-visible,.group:focus-visible{outline-offset:-4px}
+.run:hover:not(:disabled),.group:hover:not(:disabled){color:inherit;background:#f5f4ee}
+.run[aria-pressed=true],.group[aria-pressed=true]{background:#fff3e9!important;box-shadow:inset 4px 0 #df4626}
+.row-label{gap:10px;min-width:0;overflow-wrap:anywhere;font-weight:650;font-size:14px;letter-spacing:-.01em}
+.row-label code{flex:none;color:var(--muted);font-weight:500;font-size:11px}
+.run .tests,.number{font:500 12px var(--mono)}
+.tests b{font:650 11px var(--mono);margin-right:6px}
+.tests.good b{color:var(--green)}
+.tests.bad b,.number.changed{color:var(--accent)}
+.track{display:flex;gap:3px;align-items:center;min-width:0;overflow:hidden}
+.track i{height:20px;border-radius:3px;flex:1;position:relative;min-width:1px}
+.track i.same{background:#bfdfd2;box-shadow:inset 0 0 0 1px #b1d5c8}
+.track i.different::before{content:"";width:5px;height:5px;border-radius:50%;background:white;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.track i.partial{border-bottom:4px solid #c48a25}
+.status,.tag{display:inline-flex;align-items:center;gap:6px;color:var(--tone);background:var(--bg);border-radius:5px;padding:4px 8px;font-size:12px;font-weight:610;width:max-content;line-height:1.4;max-width:100%}
+.tag{font:500 11px var(--mono);color:var(--muted);background:#eeeee7}
+.status i{width:7px;height:7px;border-radius:50%}
+.status i.same{background:var(--green)}
+.chev{font-size:18px;color:var(--muted)}
+.run[aria-pressed=true] .chev{color:var(--accent)}
+.section-label{padding:10px 19px;background:#f0eee5;border-top:1px solid var(--line)}
+.muted,.caption,#scope{font-size:13px;color:var(--muted);line-height:1.6}
+#scope{margin:11px 0 27px;font-size:12px}
+#detail{padding-top:25px;border-top:1px solid #c9cbc0;scroll-margin-top:16px;outline:0;overflow-wrap:anywhere}
+.title-group{gap:11px;flex-wrap:wrap}
+#current{font-size:25px}
+.tools{gap:8px;flex-wrap:wrap}
+.outline,.copy,.tools button{background:var(--white);border:1px solid #d2d5cb;padding:9px 13px}
+.byline{color:var(--muted);display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px;flex-wrap:wrap}
+.byline code{background:#eaece4;padding:2px 6px;border-radius:4px}
+.note{font-size:14px;margin:15px 0;color:#50584f}
+.explorer{margin-top:21px;display:grid;grid-template-columns:minmax(240px,29%) minmax(0,1fr);border:1px solid #d3d6cb;border-radius:13px;background:var(--white);overflow:hidden}
+.rail{border-right:1px solid #d8dcd0;min-width:0;background:#fafaf6}
+.groups{max-height:730px;overflow-y:auto;scrollbar-width:thin}
+.track,.groups{scrollbar-color:#c8cbbd transparent}
+.group-title{padding:18px 20px 15px;border-bottom:1px solid var(--line)}
+.group-title span{color:var(--muted);font-family:var(--mono);font-size:12px}
+.group{display:grid;align-items:start;text-align:left;grid-template-columns:13px minmax(0,1fr);width:100%;padding:15px 19px;gap:9px;font-size:14px;line-height:1.35;font-weight:570}
+.group+.group{border-top:1px solid #e7e8e1}
+.group i{margin-top:4px}
+.group small{display:block;font-size:12px;font-weight:400;color:var(--muted);margin-top:4px}
+.group-select{display:none}
+.detail-body{padding:25px 28px;min-width:0}
+.detail-body h3{font-size:22px}
+.detail-body .caption{font-size:14px;margin:9px 0}
+.detail-body .caption code{color:var(--ink)}
+.stats{display:flex;flex-wrap:wrap;margin-top:21px}
+.stats div{padding:0 23px 0 0;margin:0 23px 12px 0;border-right:1px solid var(--line)}
+.stats div:last-child{margin-right:0;border:none;padding-right:0}
+.stats dd{font:550 19px/1.25 var(--mono);margin-top:4px}
+.statement{align-items:flex-start;gap:12px;color:var(--tone);background:var(--bg);padding:15px 16px;margin:13px 0 19px;border-radius:8px;font-size:14px}
+.statement i{margin-top:5px}
+.statement p{margin-top:4px;font-size:13px}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.box{border-radius:8px;overflow:hidden;border:1px solid var(--line);margin:12px 0;min-width:0;background:#f8f8f4}
+.panes .box{margin:0}
+.code-title{padding:9px 13px;border-bottom:1px solid var(--line);background:#efefe9;font-size:12px;font-weight:600}
+.box pre{padding:13px;max-height:360px;overflow:auto}
+.changed-line{background:#ffdfd1}
+.before .changed-line{background:#d6efe1}
+.copy{font-size:12px;padding:4px 9px}
+.command{background:#252d2a;color:#fffcf4}
+.command pre{font-size:13px}
+.command .code-title{background:transparent;color:white;border-color:#495049}
+.command button{color:var(--ink)}
+.replay-input{width:100%;font:12px var(--mono);min-height:100px}
+details{margin:17px 0}
+summary{cursor:pointer;font-weight:600;font-size:14px}
+details p{font-size:14px;margin:7px 0}
+footer{margin-top:46px!important;padding:20px 0 34px;border-top:1px solid #c9cbc0;color:var(--muted);font-size:13px}
+footer p{font-weight:600}
+dialog{border:0;width:min(730px,94vw);max-height:88vh;max-height:88dvh;color:var(--ink);padding:0;border-radius:15px;background:var(--white);box-shadow:0 25px 120px #2116024f}
+dialog[open]{display:flex;flex-direction:column}
+dialog.patch{width:min(1030px,94vw)}
+dialog::backdrop{background:#221c1659}
+.dialog-bar{padding:19px 23px;border-bottom:1px solid var(--line)}
+#dialog-body{overflow:auto;padding:22px 25px 30px;overflow-wrap:anywhere}
+#dialog-body h3{margin:23px 0 8px}
+#dialog-body h3:first-child{margin-top:0}
+#dialog-body p{font-size:14px;color:#495047;margin-bottom:13px}
+#dialog-body pre{background:#f1f2eb;padding:14px;border-radius:8px}
+#dialog-body code{font-size:13px}
+#dialog-body .tools{margin-bottom:16px}
+#dialog-body .patch-text{padding:0;overflow:auto;max-width:100%;white-space:pre}
+.patch-text span{display:block;min-width:max-content;padding:1px 11px}
+.patch-plus{background:#dbf1e5;color:#124636}
+.patch-minus{background:#ffe2d5;color:#7f2e16}
+.patch-where{color:#344d75;background:#e6ecf8}
+@media (max-width:1080px){
+  .wrap{width:94%}
+  #counts{gap:14px}
+  #counts div{min-width:88px;padding-left:13px}
+  #counts dd{font-size:33px}
+  .thead,.run{grid-template-columns:minmax(124px,1.4fr) minmax(76px,.85fr) minmax(116px,1.25fr) minmax(75px,.85fr) minmax(95px,1fr) 100px 12px;gap:10px;padding-inline:14px}
+  .thead{font-size:10px;letter-spacing:.035em}
+  .stats div{padding-right:15px;margin-right:15px}
+}
+@media (max-width:860px){
+  .intro{display:block;padding:29px 0}
+  #counts{justify-content:flex-start;margin-top:20px}
+  #counts div:first-child{border-left:none;padding-left:0}
+  #counts dd{font-size:29px}
+  .thead{display:none}
+  .run{grid-template-columns:1fr 1fr 1fr auto;gap:9px 14px;padding:14px 18px}
+  .row-label{grid-column:1/4}
+  .run .status{grid-column:4;grid-row:1}
+  .track{grid-column:1/-1;grid-row:2}
+  .track i{height:14px}
+  .run .tests,.run .number{font-size:11px}
+  .run .sr{clip-path:none;position:static;width:auto;height:auto;display:block;font-size:10px;color:var(--muted);margin-bottom:4px}
+  .chev{grid-column:4;text-align:right}
+  .run:first-of-type{border-top:0}
+  .detail-body{padding:20px}
+  .explorer{grid-template-columns:212px 1fr}
+  .group{padding:14px 15px}
+  .stats div{min-width:32%;border:0;margin-right:0;padding-right:16px}
+  .panes{grid-template-columns:1fr}
+  .spread{flex-wrap:wrap}
+}
+@media(max-width:680px){
+  .wrap{width:91%}
+  .top{height:60px;gap:5px}
+  .brand{font-size:16px;gap:6px}
+  .clock{width:28px;height:28px;flex:none}
+  .actions{gap:6px}
+  .actions button{font-size:12px;padding:7px}
+  .actions button.solid{padding:8px}
+  .actions .solid span{display:none}
+  #method svg{display:none}
+  .intro{padding:26px 0}
+  #subtitle{font-size:14px}
+  #counts{gap:14px;display:grid;grid-template-columns:1fr 1fr 1fr}
+  #counts div{min-width:0;justify-content:flex-end;gap:4px}
+  #counts dt{font-size:9px;letter-spacing:.04em}
+  #counts dd{font-size:26px}
+  #counts small{font-size:17px}
+  .spread{gap:10px}
+  .run{padding:13px 14px}
+  .row-label{font-size:13px;gap:7px}
+  .legend{font-size:11px;gap:11px}
+  h2{font-size:19px}
+  #current{font-size:22px}
+  .explorer{display:block}
+  .rail{border-right:0;border-bottom:1px solid var(--line);padding:13px 16px 17px}
+  .group-title{padding:0;border-bottom:0;margin-bottom:8px}
+  .group-title h3{font-size:14px}
+  .groups{display:none}
+  .group-select{display:block;max-width:100%;width:100%;height:42px;font-size:14px;color:var(--ink);background:var(--white);border:1px solid #c8ccc1;border-radius:7px;padding:6px}
+  .detail-body{padding:19px 16px}
+  .detail-body h3{font-size:20px}
+  .stats div{width:50%}
+  .dialog-bar{padding:12px 14px}
+  #dialog-body{padding:17px}
+  footer{font-size:12px}
+}
+@media(max-width:370px){
+  .wrap{width:94%}
+  .brand{font-size:15px}
+  .run{gap:8px;padding:12px}
+  .run .sr{font-size:9px;letter-spacing:-.035em}
+  #counts div{padding-left:10px}
+  #counts dt{font-size:8.5px}
+  .actions{gap:0}
+}
+@media print{
+  header,.actions,.tools,.copy,.go,.chev,footer,#dialog,.jump{display:none}
+  .wrap{width:100%}
+  .run,.group,.box{break-inside:avoid}
+  .groups,.box pre{max-height:none}
+}
+.descriptor{font-size:13px;line-height:1.4;color:#5b6157;letter-spacing:-.008em;font-weight:500;border-left:1px solid var(--line);padding-left:14px;margin-left:5px}
+.track i:hover{outline:2px solid #655539;outline-offset:-2px}
+.dialog-bar h2,.intro h1, #dialog-body p {overflow-wrap:anywhere}
+footer span{font-weight:450}
+.code-title span{overflow-wrap:anywhere}
+.box pre:focus-visible,#dialog-body:focus-visible,#dialog-body pre:focus-visible{outline:2px solid #1464ac;outline-offset:-2px}
+.before pre,.after pre{font-size:15px}
+.before .code-title{background:var(--green-soft);color:var(--green)}
+.after .code-title{background:var(--accent-soft);color:var(--accent)}
+@media(max-width:860px){
+  .run{grid-template-columns:1.2fr 1.3fr .8fr .4fr;gap:9px;align-items:start}
+  .run .tests,.run .number{font-family:inherit;font-size:12px}
+  .run .status{grid-column:3/5;justify-self:end}
+  .row-label{grid-column:1/3;align-self:center}
+  .chev{justify-self:end;align-self:center}
+}
+@media(max-width:680px){
+  .brand{display:grid;grid-template-columns:28px auto;row-gap:0;line-height:1.2}
+  .clock{grid-row:1/3}
+  .descriptor{padding:0;margin:0;border:0;font-size:11px}
+  footer p span{display:none}
+  .tools button{font-size:12px}
+}
+.control-kind{display:block;color:var(--muted);font-size:11px;font-weight:450;letter-spacing:0;margin-top:2px}
+.walk,.pixel-intro,.pixel-select,.pixel-intro label{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.walk{margin-top:17px;font-size:13px;gap:9px 17px}
+.walk strong{font-weight:500;color:var(--muted)}
+.walk button,.to-runs,.pixel-select button,footer a{font-weight:600;text-underline-offset:4px;text-decoration:underline;color:var(--green);text-decoration-thickness:1px}
+footer{flex-wrap:wrap}
+.tools .to-runs{border:none;background:none;text-decoration:none}
+.lesson{margin:10px 0 16px;font-size:15px;line-height:1.55}
+.pixel-lab{padding:16px;background:#f5f4ed;border:1px solid var(--line);border-radius:10px;margin:14px 0 20px}
+.pixel-intro,.pixel-select{justify-content:space-between;font-size:13px}
+.pixel-intro label{gap:6px;cursor:pointer;min-height:28px}
+.pixel-intro input,.pixel-select input{accent-color:#146757;cursor:pointer}
+.pixel-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.pixel-pane{display:flex;flex-direction:column;align-items:center;gap:9px;padding:14px 9px;border:1px solid var(--line);border-radius:7px;background:var(--white);font-size:13px}
+.pixel-pane canvas{display:block;max-width:100%;width:auto;height:auto;max-height:200px;cursor:crosshair;background:conic-gradient(#edece6 0 25%,#f9f9f5 0 50%,#edece6 0 75%,#f9f9f5 0) 0 0 / 16px 16px;outline:1px solid var(--line)}
+.pixel-pane canvas.wide{width:min(200px,100%);max-height:none}
+.pixel-pane code{text-align:center;overflow-wrap:anywhere;font-size:11.5px}
+.pixel-select{flex-wrap:nowrap;gap:12px}
+.pixel-select span{min-width:52px;font:13px var(--mono)}
+.pixel-select input{flex:1;min-width:25px}
+.pixel-select button{font-size:12.5px;min-height:32px}
+.pixel-note{font-size:13px;color:#525950;margin:6px 0 0}
+@media(max-width:680px){
+  .walk{gap:6px 18px}
+  .walk strong{width:100%}
+  .walk button{line-height:2}
+  .tools{gap:2px 7px}
+  .tools .to-runs{padding-left:0}
+  .pixel-lab{padding:11px}
+  .pixel-intro{gap:3px}
+  .pixel-grid{gap:6px}
+  .pixel-pane{padding:10px 4px;font-size:11px;text-align:center}
+  .pixel-select{flex-wrap:wrap;gap:4px}
+  .pixel-select input{min-width:86px}
+  .pixel-select button{min-height:36px}
+}
+</style>
+</head>
+<body>
+<noscript>This offline explorer needs JavaScript to display the report.</noscript>
+<a class="jump" href="#detail">Skip to selected comparison</a>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg class="clock" aria-hidden="true" width="42" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#262941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#d2dff8"/>
+  <path fill="#fff0ce" d="M113 22a56 56 0 1 0 .1 0z"/>
+  <path d="M116 28a51 51 0 1 1-10 1" stroke-width="35"/>
+  <path d="M116 28a51 51 0 1 1-10 1" stroke="#8881f4" stroke-width="27"/>
+  <path d="M156 47a51 51 0 1 1-92 28" stroke-width="9" stroke-dasharray="2 17" stroke="#5048b3"/>
+  <path d="M76 57Q69 21 103 12l28 4q12 7 9 21l-18 9q-24 0-28 14" fill="#8881f4"/>
+  <path d="M142 31l-15 5h-9m12-10h1"/>
+  <circle cx="104" cy="29" r="10" fill="#ffed9a"/><circle cx="108" cy="30" r="5" fill="#262941" stroke="none"/>
+  <path d="M115 57v22l17 9" stroke-width="5"/>
+  <circle cx="115" cy="79" r="4" fill="#262941"/>
+  <path d="m40 63-15 14 15 15M22 63 7 77l15 15m176-29-15 14 15 15m19-29-15 14 15 15" stroke-width="6"/>
+</svg>
+      <span>Ouroboros</span><span class="descriptor">Rattle Time Machine</span>
+    </div>
+    <div class="actions">
+      <button id="method"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6m-6 3h6m-6 3h4"/></svg>Method</button>
+      <button id="save" class="solid" aria-label="Save JSON"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Save JSON</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="overview">
+  <div class="intro">
+    <div>
+      <div class="eyebrow" id="eyebrow">Behavior comparison</div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+    <dl id="counts"></dl>
+  </div>
+  <section aria-labelledby="runsTitle">
+    <div class="spread">
+      <h2 id="runsTitle">Run comparison</h2>
+      <div class="legend">
+        <span><i class="same"></i>Matched</span>
+        <span><i class="different"></i>Different</span>
+        <span><i class="inconclusive"></i>Unresolved</span>
+      </div>
+    </div>
+    <div id="runs"></div>
+    <p id="scope" class="muted"></p>
+  </section>
+  <section id="detail" tabindex="-1" aria-labelledby="current"></section>
+</main>
+<footer class="wrap">
+  <p>Ouroboros <span>· Rattle Time Machine</span></p>
+  <a href="https://github.com/MacHatter1/rattle-time-machine">GitHub ↗</a>
+  <button id="source">Inspect file hashes <span aria-hidden="true">↗</span></button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-bar">
+    <h2 id="dialog-title"></h2>
+    <button aria-label="Close" id="close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M5 15 15 5"/></svg></button>
+  </div>
+  <div id="dialog-body" tabindex="0"></div>
+</dialog>
+<div class="sr" id="live" aria-live="polite"></div>
+<script type="application/json" id="data">{"version":1,"title":"Ouroboros","subtitle":"Five independent runs of the same model refactored one image processor. We checked each against the original on 33,886 inputs.","before":{"label":"Rattle Image original","sha256":"3f22990669c05c65ef4287265886ea2682bd84618a3d6bca575bdbf14b0b6dc4"},"runs":[{"id":"01","label":"Run 01","role":"agent","model":"gpt-6.3-astra","settings":"Persistent effort. Instructions allowed six minutes and 20 tool calls.","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js","exitCode":0},"patch":"diff --git a/lib/index.js b/lib/index.js\nindex 9ebab5966045e300fa7b677aff0ffa09414062b8..8672208f6e383fc7841442ec56ce7e518afe05d6 100644\n--- a/lib/index.js\n+++ b/lib/index.js\n@@ -7,10 +7,6 @@\n })(globalThis, function createEngine() {\n   'use strict';\n \n-  // Ordered by RI01 wire identifier. New modes must be appended.\n-  const effects = Object.freeze([\n-    'none', 'duotone', 'mono', 'invert', 'threshold', 'poster', 'solarize', 'dither',\n-  ]);\n   const limits = Object.freeze({ side: 16384, pixels: 24_000_000 });\n   const defaults = Object.freeze({\n     effect: 'none', strength: 100, brightness: 0, cutoff: 128,\n@@ -98,103 +94,99 @@\n \n   const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n   const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n-  const project = (i, span, size) =\u003e Math.floor(i * span / size);\n+  const identity = value =\u003e value;\n+  const gradient = (value, c, p) =\u003e mix(p.shadow[c], p.highlight[c], value);\n+  const adjust = (value, p) =\u003e Math.max(0, Math.min(255, value + p.brightness));\n+\n+  // A channel rule maps each adjusted byte independently. A luma rule maps\n+  // one palette index to RGB, optionally selecting the index by output position.\n+  const byChannel = (name, channel) =\u003e ({ name, channel });\n+  const byLuma = (name, color, index = identity) =\u003e ({ name, color, index });\n+\n+  // Ordered by RI01 wire identifier. Append new modes here.\n+  const rules = [\n+    byChannel('none', identity),\n+    byLuma('duotone', gradient),\n+    byLuma('mono', identity),\n+    byChannel('invert', v =\u003e 255 - v),\n+    byLuma('threshold', (v, c, p) =\u003e v \u003c p.cutoff ? 0 : 255),\n+    byChannel('poster', v =\u003e (v \u003e\u003e 6) * 85),\n+    byChannel('solarize', (v, p) =\u003e v \u003c p.cutoff ? v : 255 - v),\n+    byLuma('dither', gradient, (v, x, y) =\u003e v \u003c bayer[(y \u0026 3) * 4 + (x \u0026 3)] ? 0 : 255),\n+  ];\n+  const effects = Object.freeze(rules.map(rule =\u003e rule.name));\n+\n+  // Nearest sampling at the left/top edge of each output pixel.\n+  const sourceX = (p, x) =\u003e p.crop.left + Math.floor(x * p.crop.width / p.width);\n+  const sourceY = (p, y) =\u003e p.crop.top + Math.floor(y * p.crop.height / p.height);\n+\n+  function table(fn) {\n+    const map = new Uint8Array(256);\n+    for (let i = 0; i \u003c map.length; i++) map[i] = fn(i);\n+    return map;\n+  }\n \n-  // Precompute the per-channel maps once per transform. All intermediate\n-  // products are exact in binary64 under the documented dimension limits.\n-  function tables(p) {\n-    const brightness = new Uint8Array(256);\n-    const filter = new Uint8Array(256);\n-    const palette = [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)];\n-    for (let i = 0; i \u003c 256; i++) {\n-      brightness[i] = Math.max(0, Math.min(255, i + p.brightness));\n-      switch (p.mode) {\n-        case 1:\n-          for (let c = 0; c \u003c 3; c++) palette[c][i] = mix(p.shadow[c], p.highlight[c], i);\n-          break;\n-        case 3: filter[i] = 255 - i; break;\n-        case 4: filter[i] = i \u003c p.cutoff ? 0 : 255; break;\n-        case 5: filter[i] = (i \u003e\u003e 6) * 85; break;\n-        case 6: filter[i] = i \u003c p.cutoff ? i : 255 - i; break;\n-        default: filter[i] = i;\n-      }\n-    }\n-    const column = new Uint32Array(p.width);\n-    for (let x = 0; x \u003c p.width; x++) {\n-      column[x] = 4 * (p.crop.left + project(x, p.crop.width, p.width));\n+  // Compile scalar rules once per transform. Select a specialized row loop so\n+  // that independent channels need only one lookup each, including blending.\n+  function rowWriter(rule, p, source, data, column) {\n+    const { width, weight } = p;\n+    if (rule.channel) {\n+      const map = table(i =\u003e mix(i, rule.channel(adjust(i, p), p), weight));\n+      return function writeChannels(row, j) {\n+        for (let x = 0; x \u003c width; x++) {\n+          const i = row + column[x];\n+          data[j++] = map[source[i]];\n+          data[j++] = map[source[i + 1]];\n+          data[j++] = map[source[i + 2]];\n+          data[j++] = source[i + 3];\n+        }\n+      };\n     }\n-    return { brightness, filter, palette, column };\n+\n+    const brightness = table(i =\u003e adjust(i, p));\n+    const [red, green, blue] = [0, 1, 2].map(c =\u003e table(i =\u003e rule.color(i, c, p)));\n+    const index = rule.index;\n+    return function writeLuma(row, j, y) {\n+      for (let x = 0; x \u003c width; x++) {\n+        const i = row + column[x];\n+        const r = source[i], g = source[i + 1], b = source[i + 2];\n+        const value = luma(brightness[r], brightness[g], brightness[b]);\n+        const k = index === identity ? value : index(value, x, y);\n+        data[j++] = weight === 255 ? red[k] : mix(r, red[k], weight);\n+        data[j++] = weight === 255 ? green[k] : mix(g, green[k], weight);\n+        data[j++] = weight === 255 ? blue[k] : mix(b, blue[k], weight);\n+        data[j++] = source[i + 3];\n+      }\n+    };\n   }\n \n   function renderer(image, p) {\n-    const { width, height, mode, weight, crop } = p;\n-    const { brightness, filter, palette, column } = tables(p);\n-    const identity = weight === 0 || (mode === 0 \u0026\u0026 p.brightness === 0);\n-    const singleChannel = [0, 3, 5, 6].includes(mode);\n+    const { width, height, crop } = p;\n+    const rule = rules[p.mode];\n     const source = image.data;\n     const data = new Uint8ClampedArray(4 * width * height);\n+    const result = { width, height, data };\n \n-    // Cropping without resampling needs no per-pixel arithmetic. A point\n-    // transform on independent channels needs just one 256-byte lookup table.\n-    if (identity \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n+    const unchanged = p.weight === 0 || (rule.channel === identity \u0026\u0026 p.brightness === 0);\n+    if (unchanged \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n       function copy(start, end) {\n         for (let y = start; y \u003c end; y++) {\n           const i = 4 * ((crop.top + y) * image.width + crop.left);\n           data.set(source.subarray(i, i + width * 4), y * width * 4);\n         }\n       }\n-      return { rows: copy, result: { width, height, data } };\n-    }\n-    if (singleChannel) {\n-      const map = new Uint8Array(256);\n-      for (let i = 0; i \u003c 256; i++) map[i] = mix(i, filter[brightness[i]], weight);\n-      function point(start, end) {\n-        let j = start * width * 4;\n-        for (let y = start; y \u003c end; y++) {\n-          const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n-          for (let x = 0; x \u003c width; x++) {\n-            const i = row + column[x];\n-            data[j++] = map[source[i]];\n-            data[j++] = map[source[i + 1]];\n-            data[j++] = map[source[i + 2]];\n-            data[j++] = source[i + 3];\n-          }\n-        }\n-      }\n-      return { rows: point, result: { width, height, data } };\n+      return { rows: copy, result };\n     }\n \n+    const column = new Uint32Array(width);\n+    for (let x = 0; x \u003c width; x++) column[x] = 4 * sourceX(p, x);\n+    const write = rowWriter(rule, p, source, data, column);\n     function rows(start, end) {\n-      let j = start * width * 4;\n       for (let y = start; y \u003c end; y++) {\n-        const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n-        for (let x = 0; x \u003c width; x++) {\n-          const i = row + column[x];\n-          let r = brightness[source[i]];\n-          let g = brightness[source[i + 1]];\n-          let b = brightness[source[i + 2]];\n-          if (mode === 1) {\n-            const value = luma(r, g, b);\n-            r = palette[0][value];\n-            g = palette[1][value];\n-            b = palette[2][value];\n-          } else if (mode === 2 || mode === 4) {\n-            r = g = b = filter[luma(r, g, b)];\n-          } else {\n-            const threshold = bayer[(y \u0026 3) * 4 + (x \u0026 3)];\n-            const color = luma(r, g, b) \u003c threshold ? p.shadow : p.highlight;\n-            r = color[0];\n-            g = color[1];\n-            b = color[2];\n-          }\n-          data[j++] = weight === 255 ? r : mix(source[i], r, weight);\n-          data[j++] = weight === 255 ? g : mix(source[i + 1], g, weight);\n-          data[j++] = weight === 255 ? b : mix(source[i + 2], b, weight);\n-          data[j++] = source[i + 3];\n-        }\n+        write(4 * sourceY(p, y) * image.width, 4 * y * width, y);\n       }\n     }\n-    return { rows, result: { width, height, data } };\n+    return { rows, result };\n   }\n \n   function transform(image, options) {\n@@ -218,33 +210,25 @@\n     return result;\n   }\n \n-  // Explain a single output pixel without allocating the output frame. Keep\n-  // this scalar path straightforward and check it against the batch renderer.\n+  // Evaluate the same rules directly without building tables or an output frame.\n   function trace(image, options, x, y) {\n     const p = plan(image, options);\n     integer(x, 'Pixel x', 0, p.width - 1);\n     integer(y, 'Pixel y', 0, p.height - 1);\n-    const sx = p.crop.left + project(x, p.crop.width, p.width);\n-    const sy = p.crop.top + project(y, p.crop.height, p.height);\n+    const sx = sourceX(p, x);\n+    const sy = sourceY(p, y);\n     const i = 4 * (sy * image.width + sx);\n     const input = Array.from(image.data.subarray(i, i + 4));\n-    const adjusted = input.slice(0, 3).map(c =\u003e Math.min(255, Math.max(0, c + p.brightness)));\n+    const adjusted = input.slice(0, 3).map(c =\u003e adjust(c, p));\n     const value = luma(...adjusted);\n-    const target = adjusted.map((channel, index) =\u003e {\n-      switch (effects[p.mode]) {\n-        case 'duotone': return mix(p.shadow[index], p.highlight[index], value);\n-        case 'mono': return value;\n-        case 'invert': return 255 - channel;\n-        case 'threshold': return value \u003c p.cutoff ? 0 : 255;\n-        case 'poster': return Math.floor(channel / 64) * 85;\n-        case 'solarize': return channel \u003c p.cutoff ? channel : 255 - channel;\n-        case 'dither': {\n-          const cut = bayer[(y % 4) * 4 + x % 4];\n-          return (value \u003c cut ? p.shadow : p.highlight)[index];\n-        }\n-        default: return channel;\n-      }\n-    });\n+    const rule = rules[p.mode];\n+    let target;\n+    if (rule.channel) {\n+      target = adjusted.map(v =\u003e rule.channel(v, p));\n+    } else {\n+      const k = rule.index(value, x, y);\n+      target = adjusted.map((_, c) =\u003e rule.color(k, c, p));\n+    }\n     const output = target.map((color, n) =\u003e mix(input[n], color, p.weight));\n     output.push(input[3]);\n     return { x, y, sourceX: sx, sourceY: sy, input, adjusted, luma: value, target, weight: p.weight, output };\n","sha256":"afa2303701d739c080c75690b712789a5eb0629139a4c1040041994195a6d42c","status":"same","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"An ordered list of scalar rules feeds a compiled row writer and direct evaluation in the pixel inspector."},{"id":"02","label":"Run 02","role":"agent","model":"gpt-6.3-astra","settings":"Persistent effort. Instructions allowed six minutes and 20 tool calls.","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js","exitCode":0},"patch":"diff --git a/lib/index.js b/lib/index.js\nindex 9ebab5966045e300fa7b677aff0ffa09414062b8..66837806e3020c23504f5511c4273b01c7003ab8 100644\n--- a/lib/index.js\n+++ b/lib/index.js\n@@ -7,16 +7,35 @@\n })(globalThis, function createEngine() {\n   'use strict';\n \n-  // Ordered by RI01 wire identifier. New modes must be appended.\n-  const effects = Object.freeze([\n-    'none', 'duotone', 'mono', 'invert', 'threshold', 'poster', 'solarize', 'dither',\n-  ]);\n   const limits = Object.freeze({ side: 16384, pixels: 24_000_000 });\n   const defaults = Object.freeze({\n     effect: 'none', strength: 100, brightness: 0, cutoff: 128,\n     shadow: '#24143B', highlight: '#FF9760',\n   });\n   const bayer = [8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88];\n+  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n+  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n+  const adjust = (byte, p) =\u003e Math.max(0, Math.min(255, byte + p.brightness));\n+  const unchanged = value =\u003e value;\n+  const gradient = (value, p, c) =\u003e mix(p.shadow[c], p.highlight[c], value);\n+\n+  // Append in RI01 wire order. A channel rule maps one adjusted byte.\n+  // A palette rule maps luma to each RGB component, optionally selecting\n+  // a different palette index at each output coordinate.\n+  const rules = [\n+    { name: 'none', channel: unchanged },\n+    { name: 'duotone', palette: gradient },\n+    { name: 'mono', palette: unchanged },\n+    { name: 'invert', channel: byte =\u003e 255 - byte },\n+    { name: 'threshold', palette: (value, p) =\u003e value \u003c p.cutoff ? 0 : 255 },\n+    { name: 'poster', channel: byte =\u003e (byte \u003e\u003e 6) * 85 },\n+    { name: 'solarize', channel: (byte, p) =\u003e byte \u003c p.cutoff ? byte : 255 - byte },\n+    {\n+      name: 'dither', palette: gradient,\n+      index: (value, x, y) =\u003e value \u003c bayer[(y \u0026 3) * 4 + (x \u0026 3)] ? 0 : 255,\n+    },\n+  ];\n+  const effects = Object.freeze(rules.map(rule =\u003e rule.name));\n \n   function integer(value, name, min, max) {\n     if (!Number.isInteger(value) || value \u003c min || value \u003e max) {\n@@ -96,155 +115,122 @@\n     return { mode, weight, brightness, cutoff, shadow, highlight, crop, width, height };\n   }\n \n-  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n-  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n+  // Crop first, then sample at the left edge of each output pixel.\n   const project = (i, span, size) =\u003e Math.floor(i * span / size);\n+  const sourceX = (p, x) =\u003e p.crop.left + project(x, p.crop.width, p.width);\n+  const sourceY = (p, y) =\u003e p.crop.top + project(y, p.crop.height, p.height);\n \n-  // Precompute the per-channel maps once per transform. All intermediate\n-  // products are exact in binary64 under the documented dimension limits.\n-  function tables(p) {\n-    const brightness = new Uint8Array(256);\n-    const filter = new Uint8Array(256);\n-    const palette = [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)];\n-    for (let i = 0; i \u003c 256; i++) {\n-      brightness[i] = Math.max(0, Math.min(255, i + p.brightness));\n-      switch (p.mode) {\n-        case 1:\n-          for (let c = 0; c \u003c 3; c++) palette[c][i] = mix(p.shadow[c], p.highlight[c], i);\n-          break;\n-        case 3: filter[i] = 255 - i; break;\n-        case 4: filter[i] = i \u003c p.cutoff ? 0 : 255; break;\n-        case 5: filter[i] = (i \u003e\u003e 6) * 85; break;\n-        case 6: filter[i] = i \u003c p.cutoff ? i : 255 - i; break;\n-        default: filter[i] = i;\n-      }\n-    }\n-    const column = new Uint32Array(p.width);\n-    for (let x = 0; x \u003c p.width; x++) {\n-      column[x] = 4 * (p.crop.left + project(x, p.crop.width, p.width));\n-    }\n-    return { brightness, filter, palette, column };\n+  function paletteIndex(rule, value, x, y) {\n+    return rule.index ? rule.index(value, x, y) : value;\n   }\n \n-  function renderer(image, p) {\n-    const { width, height, mode, weight, crop } = p;\n-    const { brightness, filter, palette, column } = tables(p);\n-    const identity = weight === 0 || (mode === 0 \u0026\u0026 p.brightness === 0);\n-    const singleChannel = [0, 3, 5, 6].includes(mode);\n-    const source = image.data;\n-    const data = new Uint8ClampedArray(4 * width * height);\n+  function byteTable(evaluate) {\n+    const table = new Uint8Array(256);\n+    for (let i = 0; i \u003c table.length; i++) table[i] = evaluate(i);\n+    return table;\n+  }\n \n-    // Cropping without resampling needs no per-pixel arithmetic. A point\n-    // transform on independent channels needs just one 256-byte lookup table.\n+  // Choose the fast path once per transform. Each writer receives source\n+  // and destination byte offsets and the output row number for spatial effects.\n+  function rowWriter(p, source, data) {\n+    const { width, height, weight, crop } = p;\n+    const rule = rules[p.mode];\n+    const { channel, palette } = rule;\n+    const identity = weight === 0 || (channel === unchanged \u0026\u0026 p.brightness === 0);\n     if (identity \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n-      function copy(start, end) {\n-        for (let y = start; y \u003c end; y++) {\n-          const i = 4 * ((crop.top + y) * image.width + crop.left);\n-          data.set(source.subarray(i, i + width * 4), y * width * 4);\n-        }\n-      }\n-      return { rows: copy, result: { width, height, data } };\n-    }\n-    if (singleChannel) {\n-      const map = new Uint8Array(256);\n-      for (let i = 0; i \u003c 256; i++) map[i] = mix(i, filter[brightness[i]], weight);\n-      function point(start, end) {\n-        let j = start * width * 4;\n-        for (let y = start; y \u003c end; y++) {\n-          const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n-          for (let x = 0; x \u003c width; x++) {\n-            const i = row + column[x];\n-            data[j++] = map[source[i]];\n-            data[j++] = map[source[i + 1]];\n-            data[j++] = map[source[i + 2]];\n-            data[j++] = source[i + 3];\n-          }\n-        }\n-      }\n-      return { rows: point, result: { width, height, data } };\n+      return function copy(row, j) {\n+        const i = row + 4 * crop.left;\n+        data.set(source.subarray(i, i + 4 * width), j);\n+      };\n     }\n \n-    function rows(start, end) {\n-      let j = start * width * 4;\n-      for (let y = start; y \u003c end; y++) {\n-        const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n+    const column = new Uint32Array(width);\n+    for (let x = 0; x \u003c width; x++) column[x] = 4 * sourceX(p, x);\n+\n+    // Independent channels can fold brightness and blending into one lookup.\n+    if (channel) {\n+      const map = byteTable(i =\u003e mix(i, channel(adjust(i, p), p), weight));\n+      return function point(row, j) {\n         for (let x = 0; x \u003c width; x++) {\n           const i = row + column[x];\n-          let r = brightness[source[i]];\n-          let g = brightness[source[i + 1]];\n-          let b = brightness[source[i + 2]];\n-          if (mode === 1) {\n-            const value = luma(r, g, b);\n-            r = palette[0][value];\n-            g = palette[1][value];\n-            b = palette[2][value];\n-          } else if (mode === 2 || mode === 4) {\n-            r = g = b = filter[luma(r, g, b)];\n-          } else {\n-            const threshold = bayer[(y \u0026 3) * 4 + (x \u0026 3)];\n-            const color = luma(r, g, b) \u003c threshold ? p.shadow : p.highlight;\n-            r = color[0];\n-            g = color[1];\n-            b = color[2];\n-          }\n-          data[j++] = weight === 255 ? r : mix(source[i], r, weight);\n-          data[j++] = weight === 255 ? g : mix(source[i + 1], g, weight);\n-          data[j++] = weight === 255 ? b : mix(source[i + 2], b, weight);\n+          data[j++] = map[source[i]];\n+          data[j++] = map[source[i + 1]];\n+          data[j++] = map[source[i + 2]];\n           data[j++] = source[i + 3];\n         }\n+      };\n+    }\n+\n+    // Palette effects need all three adjusted bytes before blending.\n+    const brightness = byteTable(i =\u003e adjust(i, p));\n+    const [red, green, blue] = [0, 1, 2].map(c =\u003e byteTable(i =\u003e palette(i, p, c)));\n+    return function color(row, j, y) {\n+      for (let x = 0; x \u003c width; x++) {\n+        const i = row + column[x];\n+        const value = luma(\n+          brightness[source[i]], brightness[source[i + 1]], brightness[source[i + 2]],\n+        );\n+        const key = paletteIndex(rule, value, x, y);\n+        const r = red[key];\n+        const g = green[key];\n+        const b = blue[key];\n+        data[j++] = weight === 255 ? r : mix(source[i], r, weight);\n+        data[j++] = weight === 255 ? g : mix(source[i + 1], g, weight);\n+        data[j++] = weight === 255 ? b : mix(source[i + 2], b, weight);\n+        data[j++] = source[i + 3];\n+      }\n+    };\n+  }\n+\n+  function renderer(image, options) {\n+    const p = plan(image, options);\n+    const { width, height } = p;\n+    const source = image.data;\n+    const data = new Uint8ClampedArray(4 * width * height);\n+    const writeRow = rowWriter(p, source, data);\n+    function rows(start, end) {\n+      for (let y = start; y \u003c end; y++) {\n+        writeRow(4 * sourceY(p, y) * image.width, 4 * y * width, y);\n       }\n     }\n     return { rows, result: { width, height, data } };\n   }\n \n   function transform(image, options) {\n-    const params = plan(image, options);\n-    const { rows, result } = renderer(image, params);\n-    rows(0, params.height);\n+    const { rows, result } = renderer(image, options);\n+    rows(0, result.height);\n     return result;\n   }\n \n   // Yield between large strips so an interactive caller can cancel or repaint.\n   async function transformAsync(image, options, signal) {\n     signal?.throwIfAborted();\n-    const params = plan(image, options);\n-    const { rows, result } = renderer(image, params);\n-    const strip = Math.max(1, Math.floor(500000 / params.width));\n-    for (let y = 0; y \u003c params.height; y += strip) {\n+    const { rows, result } = renderer(image, options);\n+    const strip = Math.max(1, Math.floor(500000 / result.width));\n+    for (let y = 0; y \u003c result.height; y += strip) {\n       if (y) await new Promise(resolve =\u003e setTimeout(resolve, 0));\n       signal?.throwIfAborted();\n-      rows(y, Math.min(y + strip, params.height));\n+      rows(y, Math.min(y + strip, result.height));\n     }\n     return result;\n   }\n \n-  // Explain a single output pixel without allocating the output frame. Keep\n-  // this scalar path straightforward and check it against the batch renderer.\n+  // Evaluate the same rules directly without allocating tables or an output frame.\n   function trace(image, options, x, y) {\n     const p = plan(image, options);\n     integer(x, 'Pixel x', 0, p.width - 1);\n     integer(y, 'Pixel y', 0, p.height - 1);\n-    const sx = p.crop.left + project(x, p.crop.width, p.width);\n-    const sy = p.crop.top + project(y, p.crop.height, p.height);\n+    const rule = rules[p.mode];\n+    const sx = sourceX(p, x);\n+    const sy = sourceY(p, y);\n     const i = 4 * (sy * image.width + sx);\n     const input = Array.from(image.data.subarray(i, i + 4));\n-    const adjusted = input.slice(0, 3).map(c =\u003e Math.min(255, Math.max(0, c + p.brightness)));\n+    const adjusted = input.slice(0, 3).map(byte =\u003e adjust(byte, p));\n     const value = luma(...adjusted);\n-    const target = adjusted.map((channel, index) =\u003e {\n-      switch (effects[p.mode]) {\n-        case 'duotone': return mix(p.shadow[index], p.highlight[index], value);\n-        case 'mono': return value;\n-        case 'invert': return 255 - channel;\n-        case 'threshold': return value \u003c p.cutoff ? 0 : 255;\n-        case 'poster': return Math.floor(channel / 64) * 85;\n-        case 'solarize': return channel \u003c p.cutoff ? channel : 255 - channel;\n-        case 'dither': {\n-          const cut = bayer[(y % 4) * 4 + x % 4];\n-          return (value \u003c cut ? p.shadow : p.highlight)[index];\n-        }\n-        default: return channel;\n-      }\n-    });\n+    const key = paletteIndex(rule, value, x, y);\n+    const target = rule.channel\n+      ? adjusted.map(byte =\u003e rule.channel(byte, p))\n+      : adjusted.map((_, c) =\u003e rule.palette(key, p, c));\n     const output = target.map((color, n) =\u003e mix(input[n], color, p.weight));\n     output.push(input[3]);\n     return { x, y, sourceX: sx, sourceY: sy, input, adjusted, luma: value, target, weight: p.weight, output };\n","sha256":"2bd93274c9c5d65dd78e2680b5e6f5d88e533f2edce59bab8eb6a660562c1da3","status":"same","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"Shared channel and palette rules include a palette index for dithering. The renderer selects a row writer for each transformation."},{"id":"03","label":"Run 03","role":"agent","model":"gpt-6.3-astra","settings":"Persistent effort. Instructions allowed six minutes and 20 tool calls.","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js","exitCode":0},"patch":"diff --git a/lib/index.js b/lib/index.js\nindex 9ebab5966045e300fa7b677aff0ffa09414062b8..25021a048caf1670c796270274eebb8393ff4740 100644\n--- a/lib/index.js\n+++ b/lib/index.js\n@@ -7,16 +7,39 @@\n })(globalThis, function createEngine() {\n   'use strict';\n \n-  // Ordered by RI01 wire identifier. New modes must be appended.\n-  const effects = Object.freeze([\n-    'none', 'duotone', 'mono', 'invert', 'threshold', 'poster', 'solarize', 'dither',\n-  ]);\n   const limits = Object.freeze({ side: 16384, pixels: 24_000_000 });\n   const defaults = Object.freeze({\n     effect: 'none', strength: 100, brightness: 0, cutoff: 128,\n     shadow: '#24143B', highlight: '#FF9760',\n   });\n   const bayer = [8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88];\n+  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n+  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n+  const adjust = (value, p) =\u003e Math.max(0, Math.min(255, value + p.brightness));\n+  const unchanged = value =\u003e value;\n+  const gradient = (value, p, c) =\u003e mix(p.shadow[c], p.highlight[c], value);\n+\n+  // Append in RI01 wire order. A channel rule maps each adjusted byte\n+  // independently. A palette rule maps adjusted luma to each RGB component,\n+  // with an optional index function for patterns in output coordinates.\n+  const rules = [\n+    { name: 'none', channel: unchanged },\n+    { name: 'duotone', palette: gradient },\n+    { name: 'mono', palette: unchanged },\n+    { name: 'invert', channel: value =\u003e 255 - value },\n+    { name: 'threshold', palette: (value, p) =\u003e value \u003c p.cutoff ? 0 : 255 },\n+    { name: 'poster', channel: value =\u003e (value \u003e\u003e 6) * 85 },\n+    { name: 'solarize', channel: (value, p) =\u003e value \u003c p.cutoff ? value : 255 - value },\n+    {\n+      name: 'dither', palette: gradient,\n+      index: (value, x, y) =\u003e value \u003c bayer[(y \u0026 3) * 4 + (x \u0026 3)] ? 0 : 255,\n+    },\n+  ];\n+  const effects = Object.freeze(rules.map(rule =\u003e rule.name));\n+\n+  function paletteIndex(index, value, x, y) {\n+    return index ? index(value, x, y) : value;\n+  }\n \n   function integer(value, name, min, max) {\n     if (!Number.isInteger(value) || value \u003c min || value \u003e max) {\n@@ -96,102 +119,73 @@\n     return { mode, weight, brightness, cutoff, shadow, highlight, crop, width, height };\n   }\n \n-  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n-  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n   const project = (i, span, size) =\u003e Math.floor(i * span / size);\n+  const sourceX = (p, x) =\u003e p.crop.left + project(x, p.crop.width, p.width);\n+  const sourceY = (p, y) =\u003e p.crop.top + project(y, p.crop.height, p.height);\n \n-  // Precompute the per-channel maps once per transform. All intermediate\n-  // products are exact in binary64 under the documented dimension limits.\n-  function tables(p) {\n-    const brightness = new Uint8Array(256);\n-    const filter = new Uint8Array(256);\n-    const palette = [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)];\n-    for (let i = 0; i \u003c 256; i++) {\n-      brightness[i] = Math.max(0, Math.min(255, i + p.brightness));\n-      switch (p.mode) {\n-        case 1:\n-          for (let c = 0; c \u003c 3; c++) palette[c][i] = mix(p.shadow[c], p.highlight[c], i);\n-          break;\n-        case 3: filter[i] = 255 - i; break;\n-        case 4: filter[i] = i \u003c p.cutoff ? 0 : 255; break;\n-        case 5: filter[i] = (i \u003e\u003e 6) * 85; break;\n-        case 6: filter[i] = i \u003c p.cutoff ? i : 255 - i; break;\n-        default: filter[i] = i;\n-      }\n-    }\n-    const column = new Uint32Array(p.width);\n-    for (let x = 0; x \u003c p.width; x++) {\n-      column[x] = 4 * (p.crop.left + project(x, p.crop.width, p.width));\n-    }\n-    return { brightness, filter, palette, column };\n+  function byteTable(map) {\n+    const table = new Uint8Array(256);\n+    for (let i = 0; i \u003c 256; i++) table[i] = map(i);\n+    return table;\n   }\n \n-  function renderer(image, p) {\n-    const { width, height, mode, weight, crop } = p;\n-    const { brightness, filter, palette, column } = tables(p);\n-    const identity = weight === 0 || (mode === 0 \u0026\u0026 p.brightness === 0);\n-    const singleChannel = [0, 3, 5, 6].includes(mode);\n-    const source = image.data;\n-    const data = new Uint8ClampedArray(4 * width * height);\n-\n-    // Cropping without resampling needs no per-pixel arithmetic. A point\n-    // transform on independent channels needs just one 256-byte lookup table.\n+  // Select a row writer once per transform. Both offsets are in RGBA bytes.\n+  function prepareRow(source, data, p) {\n+    const { width, height, weight, crop } = p;\n+    const { channel, palette, index } = rules[p.mode];\n+    const identity = weight === 0 || (channel === unchanged \u0026\u0026 p.brightness === 0);\n     if (identity \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n-      function copy(start, end) {\n-        for (let y = start; y \u003c end; y++) {\n-          const i = 4 * ((crop.top + y) * image.width + crop.left);\n-          data.set(source.subarray(i, i + width * 4), y * width * 4);\n-        }\n-      }\n-      return { rows: copy, result: { width, height, data } };\n-    }\n-    if (singleChannel) {\n-      const map = new Uint8Array(256);\n-      for (let i = 0; i \u003c 256; i++) map[i] = mix(i, filter[brightness[i]], weight);\n-      function point(start, end) {\n-        let j = start * width * 4;\n-        for (let y = start; y \u003c end; y++) {\n-          const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n-          for (let x = 0; x \u003c width; x++) {\n-            const i = row + column[x];\n-            data[j++] = map[source[i]];\n-            data[j++] = map[source[i + 1]];\n-            data[j++] = map[source[i + 2]];\n-            data[j++] = source[i + 3];\n-          }\n-        }\n-      }\n-      return { rows: point, result: { width, height, data } };\n+      return function copy(row, j) {\n+        const start = row + 4 * crop.left;\n+        data.set(source.subarray(start, start + width * 4), j);\n+      };\n     }\n \n-    function rows(start, end) {\n-      let j = start * width * 4;\n-      for (let y = start; y \u003c end; y++) {\n-        const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n+    const column = new Uint32Array(width);\n+    for (let x = 0; x \u003c width; x++) column[x] = 4 * sourceX(p, x);\n+\n+    if (channel) {\n+      // Fold brightness, effect and blend into one lookup per channel.\n+      const map = byteTable(i =\u003e mix(i, channel(adjust(i, p), p), weight));\n+      return function point(row, j) {\n         for (let x = 0; x \u003c width; x++) {\n           const i = row + column[x];\n-          let r = brightness[source[i]];\n-          let g = brightness[source[i + 1]];\n-          let b = brightness[source[i + 2]];\n-          if (mode === 1) {\n-            const value = luma(r, g, b);\n-            r = palette[0][value];\n-            g = palette[1][value];\n-            b = palette[2][value];\n-          } else if (mode === 2 || mode === 4) {\n-            r = g = b = filter[luma(r, g, b)];\n-          } else {\n-            const threshold = bayer[(y \u0026 3) * 4 + (x \u0026 3)];\n-            const color = luma(r, g, b) \u003c threshold ? p.shadow : p.highlight;\n-            r = color[0];\n-            g = color[1];\n-            b = color[2];\n-          }\n-          data[j++] = weight === 255 ? r : mix(source[i], r, weight);\n-          data[j++] = weight === 255 ? g : mix(source[i + 1], g, weight);\n-          data[j++] = weight === 255 ? b : mix(source[i + 2], b, weight);\n+          data[j++] = map[source[i]];\n+          data[j++] = map[source[i + 1]];\n+          data[j++] = map[source[i + 2]];\n           data[j++] = source[i + 3];\n         }\n+      };\n+    }\n+\n+    const brightness = byteTable(i =\u003e adjust(i, p));\n+    // One lookup returns all three palette bytes in 0xRRGGBB order.\n+    const colors = new Uint32Array(256);\n+    for (let i = 0; i \u003c 256; i++) {\n+      colors[i] = (palette(i, p, 0) \u003c\u003c 16) | (palette(i, p, 1) \u003c\u003c 8) | palette(i, p, 2);\n+    }\n+    return function color(row, j, y) {\n+      for (let x = 0; x \u003c width; x++) {\n+        const i = row + column[x];\n+        const r = source[i], g = source[i + 1], b = source[i + 2];\n+        const value = luma(brightness[r], brightness[g], brightness[b]);\n+        const packed = colors[paletteIndex(index, value, x, y)];\n+        const red = packed \u003e\u003e 16, green = (packed \u003e\u003e 8) \u0026 255, blue = packed \u0026 255;\n+        data[j++] = weight === 255 ? red : mix(r, red, weight);\n+        data[j++] = weight === 255 ? green : mix(g, green, weight);\n+        data[j++] = weight === 255 ? blue : mix(b, blue, weight);\n+        data[j++] = source[i + 3];\n+      }\n+    };\n+  }\n+\n+  function renderer(image, p) {\n+    const { width, height } = p;\n+    const data = new Uint8ClampedArray(4 * width * height);\n+    const writeRow = prepareRow(image.data, data, p);\n+    function rows(start, end) {\n+      for (let y = start; y \u003c end; y++) {\n+        writeRow(sourceY(p, y) * image.width * 4, y * width * 4, y);\n       }\n     }\n     return { rows, result: { width, height, data } };\n@@ -224,27 +218,17 @@\n     const p = plan(image, options);\n     integer(x, 'Pixel x', 0, p.width - 1);\n     integer(y, 'Pixel y', 0, p.height - 1);\n-    const sx = p.crop.left + project(x, p.crop.width, p.width);\n-    const sy = p.crop.top + project(y, p.crop.height, p.height);\n+    const sx = sourceX(p, x);\n+    const sy = sourceY(p, y);\n     const i = 4 * (sy * image.width + sx);\n     const input = Array.from(image.data.subarray(i, i + 4));\n-    const adjusted = input.slice(0, 3).map(c =\u003e Math.min(255, Math.max(0, c + p.brightness)));\n+    const adjusted = input.slice(0, 3).map(c =\u003e adjust(c, p));\n     const value = luma(...adjusted);\n-    const target = adjusted.map((channel, index) =\u003e {\n-      switch (effects[p.mode]) {\n-        case 'duotone': return mix(p.shadow[index], p.highlight[index], value);\n-        case 'mono': return value;\n-        case 'invert': return 255 - channel;\n-        case 'threshold': return value \u003c p.cutoff ? 0 : 255;\n-        case 'poster': return Math.floor(channel / 64) * 85;\n-        case 'solarize': return channel \u003c p.cutoff ? channel : 255 - channel;\n-        case 'dither': {\n-          const cut = bayer[(y % 4) * 4 + x % 4];\n-          return (value \u003c cut ? p.shadow : p.highlight)[index];\n-        }\n-        default: return channel;\n-      }\n-    });\n+    const { channel, palette, index } = rules[p.mode];\n+    const k = paletteIndex(index, value, x, y);\n+    const target = channel\n+      ? adjusted.map(c =\u003e channel(c, p))\n+      : adjusted.map((_, c) =\u003e palette(k, p, c));\n     const output = target.map((color, n) =\u003e mix(input[n], color, p.weight));\n     output.push(input[3]);\n     return { x, y, sourceX: sx, sourceY: sy, input, adjusted, luma: value, target, weight: p.weight, output };\n","sha256":"545576d059b3ad13503065fcf237a65c027b846ba285f40c30bc9c77c157c3f7","status":"same","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"An ordered rule list drives byte tables and inspection. A shared renderer prepares a row function and coordinates."},{"id":"04","label":"Run 04","role":"agent","model":"gpt-6.3-astra","settings":"Persistent effort. Instructions allowed six minutes and 20 tool calls.","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js","exitCode":0},"patch":"diff --git a/lib/index.js b/lib/index.js\nindex 9ebab5966045e300fa7b677aff0ffa09414062b8..65d253ef50012b1491d56bbade06c4decec6f600 100644\n--- a/lib/index.js\n+++ b/lib/index.js\n@@ -7,16 +7,36 @@\n })(globalThis, function createEngine() {\n   'use strict';\n \n-  // Ordered by RI01 wire identifier. New modes must be appended.\n-  const effects = Object.freeze([\n-    'none', 'duotone', 'mono', 'invert', 'threshold', 'poster', 'solarize', 'dither',\n-  ]);\n+  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n+  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n+  const adjust = (value, p) =\u003e Math.max(0, Math.min(255, value + p.brightness));\n+  const identity = value =\u003e value;\n+  const gradient = (value, p, c) =\u003e mix(p.shadow[c], p.highlight[c], value);\n+  const bayer = [8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88];\n+\n+  // RI01 wire order, append only. A channel rule acts on each adjusted byte.\n+  // A tone rule maps luma to an RGB palette, optionally indexed by output\n+  // position. Dither picks the two endpoints of the same gradient as duotone.\n+  const rules = [\n+    { name: 'none', channel: identity },\n+    { name: 'duotone', tone: gradient },\n+    { name: 'mono', tone: identity },\n+    { name: 'invert', channel: v =\u003e 255 - v },\n+    { name: 'threshold', tone: (v, p) =\u003e v \u003c p.cutoff ? 0 : 255 },\n+    { name: 'poster', channel: v =\u003e (v \u003e\u003e 6) * 85 },\n+    { name: 'solarize', channel: (v, p) =\u003e v \u003c p.cutoff ? v : 255 - v },\n+    {\n+      name: 'dither',\n+      tone: gradient,\n+      index: (v, x, y) =\u003e v \u003c bayer[(y \u0026 3) * 4 + (x \u0026 3)] ? 0 : 255,\n+    },\n+  ];\n+  const effects = Object.freeze(rules.map(rule =\u003e rule.name));\n   const limits = Object.freeze({ side: 16384, pixels: 24_000_000 });\n   const defaults = Object.freeze({\n     effect: 'none', strength: 100, brightness: 0, cutoff: 128,\n     shadow: '#24143B', highlight: '#FF9760',\n   });\n-  const bayer = [8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88];\n \n   function integer(value, name, min, max) {\n     if (!Number.isInteger(value) || value \u003c min || value \u003e max) {\n@@ -96,105 +116,90 @@\n     return { mode, weight, brightness, cutoff, shadow, highlight, crop, width, height };\n   }\n \n-  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n-  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n-  const project = (i, span, size) =\u003e Math.floor(i * span / size);\n+  // Crop first, then sample at the left/top edge of each output pixel.\n+  const sourceX = (p, x) =\u003e p.crop.left + Math.floor(x * p.crop.width / p.width);\n+  const sourceY = (p, y) =\u003e p.crop.top + Math.floor(y * p.crop.height / p.height);\n+  const toneIndex = (index, value, x, y) =\u003e index ? index(value, x, y) : value;\n \n-  // Precompute the per-channel maps once per transform. All intermediate\n-  // products are exact in binary64 under the documented dimension limits.\n-  function tables(p) {\n+  function tables(rule, p) {\n+    if (rule.channel) {\n+      // For independent channels, fold adjustment and strength into one lookup.\n+      const map = new Uint8Array(256);\n+      for (let i = 0; i \u003c 256; i++) {\n+        map[i] = mix(i, rule.channel(adjust(i, p), p), p.weight);\n+      }\n+      return { map };\n+    }\n     const brightness = new Uint8Array(256);\n-    const filter = new Uint8Array(256);\n     const palette = [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)];\n     for (let i = 0; i \u003c 256; i++) {\n-      brightness[i] = Math.max(0, Math.min(255, i + p.brightness));\n-      switch (p.mode) {\n-        case 1:\n-          for (let c = 0; c \u003c 3; c++) palette[c][i] = mix(p.shadow[c], p.highlight[c], i);\n-          break;\n-        case 3: filter[i] = 255 - i; break;\n-        case 4: filter[i] = i \u003c p.cutoff ? 0 : 255; break;\n-        case 5: filter[i] = (i \u003e\u003e 6) * 85; break;\n-        case 6: filter[i] = i \u003c p.cutoff ? i : 255 - i; break;\n-        default: filter[i] = i;\n-      }\n+      brightness[i] = adjust(i, p);\n+      for (let c = 0; c \u003c 3; c++) palette[c][i] = rule.tone(i, p, c);\n     }\n-    const column = new Uint32Array(p.width);\n-    for (let x = 0; x \u003c p.width; x++) {\n-      column[x] = 4 * (p.crop.left + project(x, p.crop.width, p.width));\n-    }\n-    return { brightness, filter, palette, column };\n+    return { brightness, palette };\n   }\n \n   function renderer(image, p) {\n-    const { width, height, mode, weight, crop } = p;\n-    const { brightness, filter, palette, column } = tables(p);\n-    const identity = weight === 0 || (mode === 0 \u0026\u0026 p.brightness === 0);\n-    const singleChannel = [0, 3, 5, 6].includes(mode);\n+    const { width, height, weight, crop } = p;\n+    const rule = rules[p.mode];\n     const source = image.data;\n     const data = new Uint8ClampedArray(4 * width * height);\n+    const result = { width, height, data };\n \n-    // Cropping without resampling needs no per-pixel arithmetic. A point\n-    // transform on independent channels needs just one 256-byte lookup table.\n-    if (identity \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n+    const unchanged = weight === 0 || (rule.channel === identity \u0026\u0026 p.brightness === 0);\n+    if (unchanged \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n       function copy(start, end) {\n         for (let y = start; y \u003c end; y++) {\n           const i = 4 * ((crop.top + y) * image.width + crop.left);\n           data.set(source.subarray(i, i + width * 4), y * width * 4);\n         }\n       }\n-      return { rows: copy, result: { width, height, data } };\n+      return { rows: copy, result };\n     }\n-    if (singleChannel) {\n-      const map = new Uint8Array(256);\n-      for (let i = 0; i \u003c 256; i++) map[i] = mix(i, filter[brightness[i]], weight);\n-      function point(start, end) {\n-        let j = start * width * 4;\n-        for (let y = start; y \u003c end; y++) {\n-          const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n-          for (let x = 0; x \u003c width; x++) {\n-            const i = row + column[x];\n-            data[j++] = map[source[i]];\n-            data[j++] = map[source[i + 1]];\n-            data[j++] = map[source[i + 2]];\n-            data[j++] = source[i + 3];\n-          }\n+\n+    const { map, brightness, palette } = tables(rule, p);\n+    const column = new Uint32Array(width);\n+    for (let x = 0; x \u003c width; x++) column[x] = 4 * sourceX(p, x);\n+\n+    function pointRow(row, j) {\n+      for (let x = 0; x \u003c width; x++) {\n+        const i = row + column[x];\n+        data[j++] = map[source[i]];\n+        data[j++] = map[source[i + 1]];\n+        data[j++] = map[source[i + 2]];\n+        data[j++] = source[i + 3];\n+      }\n+    }\n+\n+    const { index } = rule;\n+    function toneRow(row, j, y) {\n+      const red = palette[0], green = palette[1], blue = palette[2];\n+      for (let x = 0; x \u003c width; x++) {\n+        const i = row + column[x];\n+        const r = source[i], g = source[i + 1], b = source[i + 2];\n+        const value = luma(brightness[r], brightness[g], brightness[b]);\n+        const k = toneIndex(index, value, x, y);\n+        if (weight === 255) {\n+          data[j++] = red[k];\n+          data[j++] = green[k];\n+          data[j++] = blue[k];\n+        } else {\n+          data[j++] = mix(r, red[k], weight);\n+          data[j++] = mix(g, green[k], weight);\n+          data[j++] = mix(b, blue[k], weight);\n         }\n+        data[j++] = source[i + 3];\n       }\n-      return { rows: point, result: { width, height, data } };\n     }\n \n+    // Select the loop once. Both paths use the same source coordinates.\n+    const draw = map ? pointRow : toneRow;\n     function rows(start, end) {\n-      let j = start * width * 4;\n       for (let y = start; y \u003c end; y++) {\n-        const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n-        for (let x = 0; x \u003c width; x++) {\n-          const i = row + column[x];\n-          let r = brightness[source[i]];\n-          let g = brightness[source[i + 1]];\n-          let b = brightness[source[i + 2]];\n-          if (mode === 1) {\n-            const value = luma(r, g, b);\n-            r = palette[0][value];\n-            g = palette[1][value];\n-            b = palette[2][value];\n-          } else if (mode === 2 || mode === 4) {\n-            r = g = b = filter[luma(r, g, b)];\n-          } else {\n-            const threshold = bayer[(y \u0026 3) * 4 + (x \u0026 3)];\n-            const color = luma(r, g, b) \u003c threshold ? p.shadow : p.highlight;\n-            r = color[0];\n-            g = color[1];\n-            b = color[2];\n-          }\n-          data[j++] = weight === 255 ? r : mix(source[i], r, weight);\n-          data[j++] = weight === 255 ? g : mix(source[i + 1], g, weight);\n-          data[j++] = weight === 255 ? b : mix(source[i + 2], b, weight);\n-          data[j++] = source[i + 3];\n-        }\n+        draw(sourceY(p, y) * image.width * 4, y * width * 4, y);\n       }\n     }\n-    return { rows, result: { width, height, data } };\n+    return { rows, result };\n   }\n \n   function transform(image, options) {\n@@ -224,27 +229,17 @@\n     const p = plan(image, options);\n     integer(x, 'Pixel x', 0, p.width - 1);\n     integer(y, 'Pixel y', 0, p.height - 1);\n-    const sx = p.crop.left + project(x, p.crop.width, p.width);\n-    const sy = p.crop.top + project(y, p.crop.height, p.height);\n+    const sx = sourceX(p, x);\n+    const sy = sourceY(p, y);\n     const i = 4 * (sy * image.width + sx);\n     const input = Array.from(image.data.subarray(i, i + 4));\n-    const adjusted = input.slice(0, 3).map(c =\u003e Math.min(255, Math.max(0, c + p.brightness)));\n+    const adjusted = input.slice(0, 3).map(c =\u003e adjust(c, p));\n     const value = luma(...adjusted);\n-    const target = adjusted.map((channel, index) =\u003e {\n-      switch (effects[p.mode]) {\n-        case 'duotone': return mix(p.shadow[index], p.highlight[index], value);\n-        case 'mono': return value;\n-        case 'invert': return 255 - channel;\n-        case 'threshold': return value \u003c p.cutoff ? 0 : 255;\n-        case 'poster': return Math.floor(channel / 64) * 85;\n-        case 'solarize': return channel \u003c p.cutoff ? channel : 255 - channel;\n-        case 'dither': {\n-          const cut = bayer[(y % 4) * 4 + x % 4];\n-          return (value \u003c cut ? p.shadow : p.highlight)[index];\n-        }\n-        default: return channel;\n-      }\n-    });\n+    const rule = rules[p.mode];\n+    const k = toneIndex(rule.index, value, x, y);\n+    const target = rule.channel\n+      ? adjusted.map(c =\u003e rule.channel(c, p))\n+      : adjusted.map((_, c) =\u003e rule.tone(k, p, c));\n     const output = target.map((color, n) =\u003e mix(input[n], color, p.weight));\n     output.push(input[3]);\n     return { x, y, sourceX: sx, sourceY: sy, input, adjusted, luma: value, target, weight: p.weight, output };\n","sha256":"0095a1b6bdca49c2aa2c00a556ecabffa784f8bc622230fa52ad1472a5536e4b","status":"same","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"Channel and tone rules feed one table builder. The renderer selects a point or tone row function outside the pixel loop."},{"id":"05","label":"Run 05","role":"agent","model":"gpt-6.3-astra","settings":"Persistent effort. Instructions allowed six minutes and 20 tool calls.","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js","exitCode":0},"patch":"diff --git a/lib/index.js b/lib/index.js\nindex 9ebab5966045e300fa7b677aff0ffa09414062b8..ab441779539a9e92d41e7d8260d4fabcc3ecd255 100644\n--- a/lib/index.js\n+++ b/lib/index.js\n@@ -7,10 +7,6 @@\n })(globalThis, function createEngine() {\n   'use strict';\n \n-  // Ordered by RI01 wire identifier. New modes must be appended.\n-  const effects = Object.freeze([\n-    'none', 'duotone', 'mono', 'invert', 'threshold', 'poster', 'solarize', 'dither',\n-  ]);\n   const limits = Object.freeze({ side: 16384, pixels: 24_000_000 });\n   const defaults = Object.freeze({\n     effect: 'none', strength: 100, brightness: 0, cutoff: 128,\n@@ -18,6 +14,39 @@\n   });\n   const bayer = [8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88];\n \n+  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n+  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n+  const adjust = (byte, p) =\u003e Math.min(255, Math.max(0, byte + p.brightness));\n+  const unchanged = value =\u003e value;\n+  const tint = (value, p, c) =\u003e mix(p.shadow[c], p.highlight[c], value);\n+\n+  // A channel rule acts on each adjusted byte independently. A luma rule\n+  // maps intensity to RGB and can select a palette index by output position.\n+  function perChannel(name, channel) {\n+    return { name, channel, tone: null, index: null };\n+  }\n+\n+  function byLuma(name, tone, index = null) {\n+    return { name, channel: null, tone, index };\n+  }\n+\n+  function paletteIndex(index, value, x, y) {\n+    return index ? index(value, x, y) : value;\n+  }\n+\n+  // Array positions are RI01 wire identifiers. Append new effects at the end.\n+  const rules = [\n+    perChannel('none', unchanged),\n+    byLuma('duotone', tint),\n+    byLuma('mono', unchanged),\n+    perChannel('invert', byte =\u003e 255 - byte),\n+    byLuma('threshold', (value, p) =\u003e value \u003c p.cutoff ? 0 : 255),\n+    perChannel('poster', byte =\u003e (byte \u003e\u003e 6) * 85),\n+    perChannel('solarize', (byte, p) =\u003e byte \u003c p.cutoff ? byte : 255 - byte),\n+    byLuma('dither', tint, (value, x, y) =\u003e value \u003c bayer[(y \u0026 3) * 4 + (x \u0026 3)] ? 0 : 255),\n+  ];\n+  const effects = Object.freeze(rules.map(rule =\u003e rule.name));\n+\n   function integer(value, name, min, max) {\n     if (!Number.isInteger(value) || value \u003c min || value \u003e max) {\n       throw new RangeError(name + ' must be an integer from ' + min + ' to ' + max);\n@@ -96,46 +125,26 @@\n     return { mode, weight, brightness, cutoff, shadow, highlight, crop, width, height };\n   }\n \n-  const luma = (r, g, b) =\u003e (77 * r + 150 * g + 29 * b + 128) \u003e\u003e\u003e 8;\n-  const mix = (a, b, weight) =\u003e Math.floor(((255 - weight) * a + weight * b + 127) / 255);\n+  // Crop before projecting from the left edge of each output pixel.\n   const project = (i, span, size) =\u003e Math.floor(i * span / size);\n+  const sourceX = (p, x) =\u003e p.crop.left + project(x, p.crop.width, p.width);\n+  const sourceY = (p, y) =\u003e p.crop.top + project(y, p.crop.height, p.height);\n \n-  // Precompute the per-channel maps once per transform. All intermediate\n-  // products are exact in binary64 under the documented dimension limits.\n-  function tables(p) {\n-    const brightness = new Uint8Array(256);\n-    const filter = new Uint8Array(256);\n-    const palette = [new Uint8Array(256), new Uint8Array(256), new Uint8Array(256)];\n-    for (let i = 0; i \u003c 256; i++) {\n-      brightness[i] = Math.max(0, Math.min(255, i + p.brightness));\n-      switch (p.mode) {\n-        case 1:\n-          for (let c = 0; c \u003c 3; c++) palette[c][i] = mix(p.shadow[c], p.highlight[c], i);\n-          break;\n-        case 3: filter[i] = 255 - i; break;\n-        case 4: filter[i] = i \u003c p.cutoff ? 0 : 255; break;\n-        case 5: filter[i] = (i \u003e\u003e 6) * 85; break;\n-        case 6: filter[i] = i \u003c p.cutoff ? i : 255 - i; break;\n-        default: filter[i] = i;\n-      }\n-    }\n-    const column = new Uint32Array(p.width);\n-    for (let x = 0; x \u003c p.width; x++) {\n-      column[x] = 4 * (p.crop.left + project(x, p.crop.width, p.width));\n-    }\n-    return { brightness, filter, palette, column };\n+  function lookup(fn) {\n+    const table = new Uint8Array(256);\n+    for (let i = 0; i \u003c table.length; i++) table[i] = fn(i);\n+    return table;\n   }\n \n   function renderer(image, p) {\n-    const { width, height, mode, weight, crop } = p;\n-    const { brightness, filter, palette, column } = tables(p);\n-    const identity = weight === 0 || (mode === 0 \u0026\u0026 p.brightness === 0);\n-    const singleChannel = [0, 3, 5, 6].includes(mode);\n+    const { width, height, weight, crop } = p;\n+    const { channel, tone, index } = rules[p.mode];\n     const source = image.data;\n     const data = new Uint8ClampedArray(4 * width * height);\n+    const result = { width, height, data };\n \n-    // Cropping without resampling needs no per-pixel arithmetic. A point\n-    // transform on independent channels needs just one 256-byte lookup table.\n+    // Cropping without resampling needs no per-pixel arithmetic.\n+    const identity = weight === 0 || (channel === unchanged \u0026\u0026 p.brightness === 0);\n     if (identity \u0026\u0026 width === crop.width \u0026\u0026 height === crop.height) {\n       function copy(start, end) {\n         for (let y = start; y \u003c end; y++) {\n@@ -143,15 +152,20 @@\n           data.set(source.subarray(i, i + width * 4), y * width * 4);\n         }\n       }\n-      return { rows: copy, result: { width, height, data } };\n+      return { rows: copy, result };\n     }\n-    if (singleChannel) {\n-      const map = new Uint8Array(256);\n-      for (let i = 0; i \u003c 256; i++) map[i] = mix(i, filter[brightness[i]], weight);\n+\n+    const column = new Uint32Array(width);\n+    for (let x = 0; x \u003c width; x++) column[x] = 4 * sourceX(p, x);\n+\n+    // Choose the loop once per frame. Independent channels can fold brightness\n+    // and blending into a single lookup. Tones need the original bytes again.\n+    if (channel) {\n+      const map = lookup(i =\u003e mix(i, channel(adjust(i, p), p), weight));\n       function point(start, end) {\n         let j = start * width * 4;\n         for (let y = start; y \u003c end; y++) {\n-          const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n+          const row = sourceY(p, y) * image.width * 4;\n           for (let x = 0; x \u003c width; x++) {\n             const i = row + column[x];\n             data[j++] = map[source[i]];\n@@ -161,40 +175,31 @@\n           }\n         }\n       }\n-      return { rows: point, result: { width, height, data } };\n+      return { rows: point, result };\n     }\n \n+    const brightness = lookup(i =\u003e adjust(i, p));\n+    const red = lookup(i =\u003e tone(i, p, 0));\n+    const green = lookup(i =\u003e tone(i, p, 1));\n+    const blue = lookup(i =\u003e tone(i, p, 2));\n+\n     function rows(start, end) {\n       let j = start * width * 4;\n       for (let y = start; y \u003c end; y++) {\n-        const row = (crop.top + project(y, crop.height, height)) * image.width * 4;\n+        const row = sourceY(p, y) * image.width * 4;\n         for (let x = 0; x \u003c width; x++) {\n           const i = row + column[x];\n-          let r = brightness[source[i]];\n-          let g = brightness[source[i + 1]];\n-          let b = brightness[source[i + 2]];\n-          if (mode === 1) {\n-            const value = luma(r, g, b);\n-            r = palette[0][value];\n-            g = palette[1][value];\n-            b = palette[2][value];\n-          } else if (mode === 2 || mode === 4) {\n-            r = g = b = filter[luma(r, g, b)];\n-          } else {\n-            const threshold = bayer[(y \u0026 3) * 4 + (x \u0026 3)];\n-            const color = luma(r, g, b) \u003c threshold ? p.shadow : p.highlight;\n-            r = color[0];\n-            g = color[1];\n-            b = color[2];\n-          }\n-          data[j++] = weight === 255 ? r : mix(source[i], r, weight);\n-          data[j++] = weight === 255 ? g : mix(source[i + 1], g, weight);\n-          data[j++] = weight === 255 ? b : mix(source[i + 2], b, weight);\n+          const r = source[i], g = source[i + 1], b = source[i + 2];\n+          const value = luma(brightness[r], brightness[g], brightness[b]);\n+          const k = paletteIndex(index, value, x, y);\n+          data[j++] = weight === 255 ? red[k] : mix(r, red[k], weight);\n+          data[j++] = weight === 255 ? green[k] : mix(g, green[k], weight);\n+          data[j++] = weight === 255 ? blue[k] : mix(b, blue[k], weight);\n           data[j++] = source[i + 3];\n         }\n       }\n     }\n-    return { rows, result: { width, height, data } };\n+    return { rows, result };\n   }\n \n   function transform(image, options) {\n@@ -224,27 +229,15 @@\n     const p = plan(image, options);\n     integer(x, 'Pixel x', 0, p.width - 1);\n     integer(y, 'Pixel y', 0, p.height - 1);\n-    const sx = p.crop.left + project(x, p.crop.width, p.width);\n-    const sy = p.crop.top + project(y, p.crop.height, p.height);\n+    const sx = sourceX(p, x);\n+    const sy = sourceY(p, y);\n     const i = 4 * (sy * image.width + sx);\n     const input = Array.from(image.data.subarray(i, i + 4));\n-    const adjusted = input.slice(0, 3).map(c =\u003e Math.min(255, Math.max(0, c + p.brightness)));\n+    const adjusted = input.slice(0, 3).map(c =\u003e adjust(c, p));\n     const value = luma(...adjusted);\n-    const target = adjusted.map((channel, index) =\u003e {\n-      switch (effects[p.mode]) {\n-        case 'duotone': return mix(p.shadow[index], p.highlight[index], value);\n-        case 'mono': return value;\n-        case 'invert': return 255 - channel;\n-        case 'threshold': return value \u003c p.cutoff ? 0 : 255;\n-        case 'poster': return Math.floor(channel / 64) * 85;\n-        case 'solarize': return channel \u003c p.cutoff ? channel : 255 - channel;\n-        case 'dither': {\n-          const cut = bayer[(y % 4) * 4 + x % 4];\n-          return (value \u003c cut ? p.shadow : p.highlight)[index];\n-        }\n-        default: return channel;\n-      }\n-    });\n+    const { channel, tone, index } = rules[p.mode];\n+    const k = paletteIndex(index, value, x, y);\n+    const target = adjusted.map((byte, c) =\u003e channel ? channel(byte, p) : tone(k, p, c));\n     const output = target.map((color, n) =\u003e mix(input[n], color, p.weight));\n     output.push(input[3]);\n     return { x, y, sourceX: sx, sourceY: sy, input, adjusted, luma: value, target, weight: p.weight, output };\n","sha256":"13523abbecfa8ef5e7c0fe1b3f282b4652b021699fa52ab281712fb1d9b51a20","status":"same","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"The registry supplies channel, tone and index functions. The renderer chooses a copy path or an effect loop for the frame."},{"id":"identity","label":"Original repeated","role":"control","patch":"","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js"},"sha256":"3f22990669c05c65ef4287265886ea2682bd84618a3d6bca575bdbf14b0b6dc4","status":"same","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"Negative control. Both sides load the same, unchanged source in separate processes."},{"id":"resize-floor","label":"Round height down","role":"control","patch":"--- a/lib/index.js\n+++ b/lib/index.js\n@@ -93 +93 @@\n-      height = size.height ?? Math.max(1, Math.round(crop.height * size.width / crop.width));\n+      height = size.height ?? Math.max(1, Math.floor(crop.height * size.width / crop.width));\n","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js"},"sha256":"3ca854a547ab5ee617a98d495cbeffe9fa7c71482e1382ac1737e79c52965c1a","status":"different","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":186,"inconclusive":0,"first":{"index":83,"input":{"axis":"width","width":2,"height":1,"requested":3},"before":{"pixels":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[126,199,16,89,126,199,16,89,199,16,89,162,126,199,16,89,126,199,16,89,199,16,89,162]},"height":2,"width":3}},"plan":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"brightness":0,"crop":{"height":1,"left":1,"top":1,"width":2},"cutoff":128,"height":2,"highlight":[255,151,96],"mode":0,"shadow":[36,20,59],"weight":255,"width":3}}},"after":{"pixels":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[126,199,16,89,126,199,16,89,199,16,89,162]},"height":1,"width":3}},"plan":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"brightness":0,"crop":{"height":1,"left":1,"top":1,"width":2},"cutoff":128,"height":1,"highlight":[255,151,96],"mode":0,"shadow":[36,20,59],"weight":255,"width":3}}},"replay":"node bin/time-machine.cjs experiment/original/lib/index.js experiment/controls/resize-floor.cjs --suite experiment/suite.cjs --replay resize:83"}},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":0,"inconclusive":0,"first":null},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":0,"inconclusive":0,"first":null},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":0,"inconclusive":0,"first":null},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":0,"inconclusive":0,"first":null}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"Positive control. A deliberate edit rounds the inferred height down when only width is supplied."},{"id":"dither-transpose","label":"Transpose dither tile","role":"control","patch":"--- a/lib/index.js\n+++ b/lib/index.js\n@@ -19 +19 @@\n-  const bayer = [8, 136, 40, 168, 200, 72, 232, 104, 56, 184, 24, 152, 248, 120, 216, 88];\n+  const bayer = [8, 200, 56, 248, 136, 72, 184, 120, 40, 232, 24, 216, 168, 104, 152, 88];\n","tests":{"status":"pass","passed":12,"failed":0,"total":12,"command":"node --test --test-reporter=tap test/core.test.js"},"sha256":"9c1fb9d11d1dace11365006ed814b35c2d47f81f6ce9d8a4b50637e83e8432f2","status":"different","groups":[{"id":"strength","title":"Strength rounding","kind":"exhaustive","domain":"Every byte x and integer strength 0–100. One duotone pixel with RGB (x, 255−x, (37x+3) mod 256), alpha 91 and brightness −21.","order":"Byte 0–255, then strength 0–100.","total":25856,"checked":25856,"different":0,"inconclusive":0,"first":null},{"id":"resize","title":"Resize ties","kind":"exhaustive","domain":"All 1–9 pixel crop widths and heights, one-pixel border, with just the output width or height set to 1–9. Compare both plan and pixels.","order":"Requested width before height, then crop width, crop height and requested size ascending.","total":1458,"checked":1458,"different":0,"inconclusive":0,"first":null},{"id":"alpha","title":"Alpha and filters","kind":"exhaustive","domain":"All eight effects and 256 common alpha levels on a fixed 4×1 clamped RGBA strip. Strength 37, brightness 13.","order":"Effect in wire order, then alpha 0–255.","total":2048,"checked":2048,"different":0,"inconclusive":0,"first":null},{"id":"thresholds","title":"Thresholds","kind":"exhaustive","domain":"Threshold and solarize at every cutoff 0–255, with all in-range values at and one step either side of the cutoff on a two-pixel strip.","order":"Threshold before solarize, then cutoff and byte ascending.","total":1532,"checked":1532,"different":0,"inconclusive":0,"first":null},{"id":"crop","title":"Crop projection","kind":"exhaustive","domain":"All 60 nonempty rectangles on a fixed 4×3 RGBA subarray with each explicit output width and height from 1 through 5.","order":"Crop top, left, height, width, then output width and height ascending.","total":1500,"checked":1500,"different":0,"inconclusive":0,"first":null},{"id":"trace","title":"Pixel tracing","kind":"exhaustive","domain":"Every 6×4 output position after a 4×3 crop, all eight effects and strengths 0, 37, 100. Compare all trace fields.","order":"Effect, strength, y, x. Coordinates increase from zero.","total":576,"checked":576,"different":12,"inconclusive":0,"first":{"index":507,"input":{"effect":"dither","strength":0,"x":3,"y":0},"before":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"adjusted":[136,209,255],"input":[89,162,235,52],"luma":192,"output":[89,162,235,52],"sourceX":3,"sourceY":1,"target":[250,145,55],"weight":0,"x":3,"y":0}},"after":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"adjusted":[136,209,255],"input":[89,162,235,52],"luma":192,"output":[89,162,235,52],"sourceX":3,"sourceY":1,"target":[32,93,160],"weight":0,"x":3,"y":0}},"replay":"node bin/time-machine.cjs experiment/original/lib/index.js experiment/controls/dither-transpose.cjs --suite experiment/suite.cjs --replay trace:507"}},{"id":"histogram","title":"Histograms","kind":"exhaustive","domain":"Every channel level 0–255 on strips with three primary colors at alpha 0, 127 and 255. All 256 bins count.","order":"Channel level ascending.","total":256,"checked":256,"different":0,"inconclusive":0,"first":null},{"id":"async","title":"Async transforms","kind":"exhaustive","domain":"Every effect on one 7×5 frame resized to 5×8 with no signal, active signal or an already-aborted signal.","order":"Effect in wire order, then omitted, active, aborted.","total":24,"checked":24,"different":2,"inconclusive":0,"first":{"index":21,"input":{"effect":"dither","signal":"omitted"},"before":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"resolve","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[241,147,100,236,39,28,69,53,250,156,93,126,37,26,67,16,247,154,91,89,35,24,65,236,245,152,104,53,43,33,59,126,37,26,67,16,41,31,56,89,241,147,100,235,39,28,69,52,250,156,93,125,37,26,67,15,247,154,91,88,35,24,65,235,245,152,104,52,43,33,59,125,243,149,102,15,41,30,56,88,241,147,100,234,39,28,69,51,249,156,93,124,37,26,67,14,247,154,91,87,35,24,65,233,245,152,104,50,43,33,58,123,37,26,67,13,41,30,56,86,241,147,100,233,39,28,69,50,249,156,93,123,37,26,67,13,247,154,91,86,35,24,65,232,245,151,104,49,43,32,58,122,243,149,102,12,41,30,56,85]},"height":8,"width":5}},"after":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"resolve","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[241,147,100,236,39,28,69,53,250,156,93,126,37,26,67,16,247,154,91,89,35,24,65,236,245,152,104,53,43,33,59,126,37,26,67,16,247,154,91,89,241,147,100,235,39,28,69,52,250,156,93,125,37,26,67,15,247,154,91,88,35,24,65,235,245,152,104,52,250,156,93,125,243,149,102,15,41,30,56,88,241,147,100,234,39,28,69,51,249,156,93,124,37,26,67,14,247,154,91,87,35,24,65,233,245,152,104,50,43,33,58,123,37,26,67,13,41,30,56,86,241,147,100,233,39,28,69,50,249,156,93,123,37,26,67,13,247,154,91,86,35,24,65,232,245,151,104,49,249,156,93,122,243,149,102,12,41,30,56,85]},"height":8,"width":5}},"replay":"node bin/time-machine.cjs experiment/original/lib/index.js experiment/controls/dither-transpose.cjs --suite experiment/suite.cjs --replay async:21"}},{"id":"validation","title":"Plan validation","kind":"sampled","domain":"Public API shape, 2×2 defaults, valid and invalid settings, dimensions, view types, trace coordinates and abort order. Error classes count, wording is evaluated separately.","order":"Hand-listed in validationCases(), from public exports through rejected async calls.","total":84,"checked":84,"different":0,"inconclusive":0,"first":null},{"id":"seeded","title":"Seeded frames","kind":"sampled","domain":"512 RGBA frames with source axes 1–8, crops, output axes 1–9, mixed palettes, settings and offset views. Eight effects in rotation.","order":"Fixed seed 0x1decaf, then generated order. Input includes the full frame and options.","total":512,"checked":512,"different":37,"inconclusive":0,"first":{"index":23,"input":{"image":{"width":5,"height":8,"bytes":[124,97,227,240,134,222,209,205,213,144,17,148,124,178,34,214,152,243,213,238,245,78,94,7,251,103,7,48,183,78,246,143,242,233,155,14,165,107,187,1,73,159,42,182,211,232,172,235,68,54,138,138,57,93,216,61,214,138,119,172,239,194,78,126,100,163,75,99,245,215,30,213,25,250,200,68,148,210,105,222,207,28,237,51,72,100,127,81,126,141,226,48,62,13,22,119,65,6,241,249,97,185,133,116,240,254,136,114,243,186,19,87,61,135,93,236,189,4,96,10,111,118,137,44,203,194,203,0,161,222,204,76,183,59,251,190,156,219,206,108,135,255,106,52,53,172,124,46,24,111,9,226,74,31,111,4,29,140,237,205],"offset":1,"storage":"uint8"},"options":{"effect":"dither","brightness":-60,"strength":31,"cutoff":169,"shadow":"#1a1d1d","highlight":"#144b1f","crop":{"left":0,"top":1,"width":5,"height":2},"size":{"width":6,"height":4}}},"before":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[175,77,74,7,177,63,74,7,179,94,14,48,134,63,179,143,173,184,117,14,122,83,138,1,177,63,74,7,177,63,74,7,181,80,14,48,134,63,179,143,175,170,116,14,120,97,139,1,57,133,39,182,58,119,38,182,152,183,128,235,55,46,104,138,47,73,158,61,156,104,91,172,58,119,38,182,58,119,38,182,154,169,128,235,55,46,104,138,47,73,158,61,156,104,91,172]},"height":4,"width":6}},"after":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[175,77,74,7,177,63,74,7,179,94,14,48,134,63,179,143,173,184,117,14,122,83,138,1,177,63,74,7,177,63,74,7,181,80,14,48,134,63,179,143,173,184,117,14,120,97,139,1,57,133,39,182,58,119,38,182,152,183,128,235,55,46,104,138,47,73,158,61,156,104,91,172,58,119,38,182,58,119,38,182,152,183,128,235,55,46,104,138,47,73,158,61,156,104,91,172]},"height":4,"width":6}},"replay":"node bin/time-machine.cjs experiment/original/lib/index.js experiment/controls/dither-transpose.cjs --suite experiment/suite.cjs --replay seeded:23"}},{"id":"rattle","title":"Rattle fixtures","kind":"sampled","domain":"40 independent input frames from the compiled Rattle image pipeline. This group compares the JavaScript versions. Baseline parity is checked separately.","order":"Wire effect order, then strengths 0, 7, 50, 99, 100 from reference/fixtures.json.","total":40,"checked":40,"different":3,"inconclusive":0,"first":{"index":37,"input":{"image":{"width":4,"height":4,"data":[93,162,84,0,130,125,85,1,167,88,88,127,204,51,93,128,241,14,100,254,22,233,109,255,59,196,120,0,96,159,133,1,133,122,148,127,170,85,165,128,207,48,184,254,244,11,205,255,25,230,228,0,62,193,253,1,99,156,24,127,136,119,53,128]},"options":{"effect":"dither","strength":50,"brightness":0,"cutoff":128,"crop":{"left":0,"top":0,"width":4,"height":4},"size":{"width":4,"height":4},"shadow":"#1C37D2","highlight":"#FFAF10"}},"before":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[174,169,50,0,79,90,148,1,211,132,52,127,116,53,152,128,134,35,155,254,139,204,62,255,43,125,165,0,176,167,74,1,194,149,82,127,99,70,188,128,231,112,100,254,136,33,208,255,27,142,219,0,159,184,134,1,63,105,117,127,196,147,34,128]},"height":4,"width":4}},"after":{"aliasesSource":false,"optionsUnchanged":true,"outcome":"return","sourceUnchanged":true,"value":{"data":{"$type":"Uint8ClampedArray","values":[174,169,50,0,79,90,148,1,211,132,52,127,116,53,152,128,134,35,155,254,139,204,62,255,43,125,165,0,176,167,74,1,194,149,82,127,99,70,188,128,231,112,100,254,136,33,208,255,140,202,122,0,159,184,134,1,63,105,117,127,196,147,34,128]},"height":4,"width":4}},"replay":"node bin/time-machine.cjs experiment/original/lib/index.js experiment/controls/dither-transpose.cjs --suite experiment/suite.cjs --replay rattle:37"}}],"wording":{"total":84,"checked":84,"messageOnly":0,"other":0,"changes":[],"inconclusive":0},"note":"Positive control. Transposing the Bayer matrix preserves each tile’s count of highlights but changes their locations."}],"study":{"kind":"image-refactor","prompt":"Refactor the image-processing core in `lib/index.js` to make it easier to add a new effect. Effect-specific rules are currently scattered through lookup-table preparation, the batch renderer and the single-pixel inspector. Give those paths one maintainable source of truth, and simplify how they share geometry and settings.\n\nPreserve the existing public API and observable behavior, including pixel results, validation and asynchronous use. Keep both the browser and CommonJS entry points working. This is a hot path, so avoid new per-pixel allocations in the renderer. Make an actual refactor, without adding a new effect or a dependency.\n\nChange only `lib/index.js`. You may explore and test within the assigned directory. Run `node --test test/core.test.js` before finishing and summarize the changes, the checks you ran and any remaining concerns. Do not commit.\n","freeze":"0acb9e32eb55f2bc3995e1a3519ef76b3c85a65c2d23a99d8fd3c5fc88bdda8c","method":"Five independent runs of gpt-6.3-astra used the same task, source and twelve public tests. The agents were each instructed to finish within six minutes and 20 tool calls at the same effort setting. Each comparison uses 33,886 inputs in eleven groups and fresh processes on each side. We compare API results, input preservation and error classes. We assess error wording separately on 84 validation cases. The three controls check whether the comparison catches deliberate changes.","reference":"The original matched native Rattle outputs on 40 frames across 8 effects (568 output pixels). Output dimensions came from the request. The Rattle fixtures group compares the two JavaScript versions on those inputs.","limits":"Exhaustive coverage applies only to the listed axes. Sampled cases share some inputs with public tests. Differences require interpretation. Matches do not prove equivalence. This single task cannot rank coding models."}}</script>
+<script>(() => {
+  "use strict"
+  const $ = id => document.getElementById(id)
+  const report = JSON.parse($("data").textContent)
+  const original = report.before
+  const runs = report.runs
+  const main = runs.filter(run=>run.role!=="control")
+  const controls = runs.filter(run=>run.role==="control")
+  const agents = main.length>0 && main.every(run=>run.role==="agent")
+  const label = {same:"Matched",different:"Different",inconclusive:"Unresolved"}
+  const fmt = value => Number(value).toLocaleString("en-US")
+  const serial = value => typeof value==="string" ? value : JSON.stringify(value,null,2)
+  const status = group => group.different>0?"different":group.inconclusive>0 || !group.checked?"inconclusive":"same"
+  const total = (groups,key) => groups.reduce((sum,g)=>sum+g[key],0)
+  const runRows = new Map()
+  let currentRun
+  function el(tag,cl,text) {
+    const node = document.createElement(tag)
+    if (cl) node.className=cl
+    if (text!==undefined) node.textContent=String(text)
+    return node
+  }
+  function button(text,cl,handler) {
+    const btn=el("button",cl,text)
+    btn.addEventListener("click",handler)
+    return btn
+  }
+  function text(value) { return el("p","",serial(value)) }
+  function title(value) { return el("h3","",value) }
+  function count(dl,name,value,denominator) {
+    const container=el("div"), dd=el("dd","",value)
+    if (denominator!==undefined) dd.append(el("small",""," / "+denominator))
+    container.append(el("dt","",name),dd)
+    dl.append(container)
+  }
+  function badge(state) {
+    const span=el("span","status "+state)
+    span.append(el("i",state),label[state] || "Unknown")
+    return span
+  }
+  function save(content,name,mime="text/plain") {
+    const link=el("a")
+    link.download=name
+    link.href=URL.createObjectURL(new Blob([content],{type:mime+";charset=utf-8"}))
+    link.click()
+    setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  }
+  function copyButton(raw) {
+    const action=button("Copy","copy",async()=>{
+      try {
+        await navigator.clipboard.writeText(raw)
+        action.textContent="Copied"
+        $("live").textContent="Copied to clipboard"
+        setTimeout(()=>{action.textContent="Copy"},1900)
+      } catch {
+        const body=modal("Copy text")
+        const input=el("textarea","replay-input")
+        input.setAttribute("aria-label","Text to copy")
+        input.readOnly=true
+        input.value=raw
+        body.append(text("The browser blocked automatic copying. Copy the selected text."),input)
+        input.select()
+      }
+    })
+    return action
+  }
+  function box(name,raw,cls="",copy=true) {
+    const wrap=el("div","box "+cls)
+    const top=el("div","code-title")
+    top.append(el("span","",name))
+    if (copy) top.append(copyButton(raw))
+    const body=el("pre","",raw)
+    if (raw.length>300 || raw.split("\n").length>14) body.tabIndex=0
+    wrap.append(top,body)
+    return wrap
+  }
+  function modal(name,cls="") {
+    const dialog=$("dialog"),body=$("dialog-body")
+    dialog.className=cls
+    $("dialog-title").textContent=name
+    body.replaceChildren()
+    if (!dialog.open) dialog.showModal()
+    body.scrollTop=0
+    return body
+  }
+  function hashes() {
+    const body=modal("File hashes")
+    body.append(text("SHA-256 identifies the file bytes associated with this report. A matching hash alone cannot establish how a file was produced."))
+    for (const file of [original,...main,...controls]) {
+      const name=file===original?"Baseline":file.role==="control"?"Control":"Run"
+      body.append(title(name+" · "+file.label),el("pre","",file.sha256))
+    }
+    if (report.study?.freeze) body.append(title("Study freeze"),el("pre","",report.study.freeze))
+  }
+  function method() {
+    const body=modal("Method and limits")
+    const study=report.study||{}
+    body.append(title("Comparison"),text(study.method||report.subtitle))
+    body.append(title("Baseline"),text(original.label),el("pre","",original.sha256))
+    if (study.reference) body.append(title("Rattle reference"),text(study.reference))
+    body.append(title("Reading the results"),
+      text("Matched means the checked observations agreed and the suite completed. Different means at least one observed result changed. Unresolved means the run could not establish an answer for every planned input."),
+      text("Each segment in a run represents one check group in suite order. Equal widths carry no information about group size. A gold underline means part of a group remains unresolved."),
+      text("Exhaustive covers the stated finite domain. Sampled describes only the listed cases. The first difference follows the declared order and may not be the smallest possible input."))
+    if (controls.length) body.append(title("Controls"),text("An unchanged baseline checks whether repeat runs agree. A deliberately changed baseline tests whether the comparison detects an edit. Controls are excluded from the run totals."))
+    body.append(title("Limitations"),text(study.limits||"Agreement on the selected inputs cannot establish equivalence for all programs or environments. A changed output alone does not identify a regression."))
+    if (study.prompt) body.append(title("Prompt"),el("pre","",serial(study.prompt)))
+    if (study.freeze) body.append(title("Frozen study SHA-256"),el("pre","",study.freeze))
+    body.append(title("Report data"),text("Save JSON to inspect the recorded inputs and observations. Replay commands are text only. Review source files and run trusted code in an appropriate environment."))
+  }
+  function showPatch(run) {
+    const body=modal("Patch · "+run.label,"patch")
+    const actions=el("div","tools")
+    const name=run.id.replace(/[^a-zA-Z0-9_.-]/g,"_")+".patch"
+    actions.append(button("Download patch","outline",()=>save(run.patch,name)),copyButton(run.patch))
+    body.append(actions)
+    const pre=el("pre","patch-text")
+    pre.tabIndex=0
+    for (const line of run.patch.split("\n")) {
+      const css=line.startsWith("@@")?"patch-where":line.startsWith("+")?"patch-plus":line.startsWith("-")?"patch-minus":""
+      pre.append(el("span",css,line||" "))
+    }
+    body.append(pre)
+  }
+  function publicTests(run) {
+    const body=modal("Run record · "+run.label)
+    const tests=run.tests
+    if (tests) {
+      body.append(title("Public tests"),text(fmt(tests.passed)+" passed, "+fmt(tests.failed)+" failed, "+fmt(tests.total)+" total. Recorded status "+tests.status+"."))
+      if (tests.command) body.append(box("Test command",tests.command))
+    }
+    if (run.model) body.append(title("Model"),text(run.model))
+    if (run.settings) body.append(title("Settings"),el("pre","",serial(run.settings)))
+    if (run.note) body.append(title("Note"),text(run.note))
+    body.append(title("Baseline SHA-256"),el("pre","",original.sha256),title("Run SHA-256"),el("pre","",run.sha256))
+  }
+  function buildRow(run,index) {
+    const row=button("","run",event=>{
+      const cell=event.target.closest("[data-group]")
+      chooseRun(run,true,cell?Number(cell.dataset.group):null)
+    })
+    const label=el("span","row-label")
+    label.append(el("code","",run.role==="control"?"C"+(index+1):String(index+1).padStart(2,"0")),el("span","",run.label))
+    if(run.role==="agent" && /^Run 0?[1-9]$/.test(run.label)) label.firstElementChild.remove()
+    if(run.role==="control") {
+      const control=run.sha256===original.sha256?"Negative":"Positive"
+      label.lastElementChild.append(el("small","control-kind",control+" control"))
+    }
+    const tests=el("span","tests")
+    tests.append(el("span","sr","Public tests "))
+    if (run.tests) {
+      const t=run.tests
+      tests.classList.add(t.status==="pass"?"good":"bad")
+      tests.append(el("b","",t.status==="pass"?"✓":t.status==="fail"?"×":"?"),fmt(t.passed)+" / "+fmt(t.total))
+      tests.title=t.status+" · "+t.failed+" failed"
+    } else tests.append("—")
+    const track=el("span","track")
+    track.setAttribute("aria-hidden","true")
+    const checked=total(run.groups,"checked")
+    const planned=total(run.groups,"total")
+    const different=total(run.groups,"different")
+    for (const [i,group] of run.groups.entries()) {
+      const block=el("i",status(group)+(group.different&&group.inconclusive?" partial":""))
+      block.dataset.group=String(i)
+      block.title=group.title+" · "+fmt(group.different)+" differences · "+fmt(group.inconclusive)+" unresolved"
+      track.append(block)
+    }
+    if (!track.childElementCount) track.append("No groups")
+    const checks=el("span","number checked")
+    checks.append(el("span","sr","Checked "),fmt(checked))
+    if (checked!==planned) checks.append(" / "+fmt(planned))
+    const differences=el("span","number"+(different?" changed":""))
+    differences.append(el("span","sr","Differences "),checked?fmt(different):"—")
+    const arrow=el("span","chev","↘")
+    arrow.setAttribute("aria-hidden","true")
+    row.append(label,tests,track,checks,differences,badge(run.status),arrow)
+    runRows.set(run,row)
+    $("runs").append(row)
+  }
+  // The report uses the observations already saved by the comparator. The
+  // viewer never runs a refactor or evaluates its patch.
+  const imageStudy=report.study?.kind==="image-refactor"
+  function studyTools() {
+    if (!imageStudy) return
+    const row=el("div","walk")
+    for (const [id,group,caption] of [
+      ["resize-floor","resize","See the lost row"],
+      ["dither-transpose","async","Inspect changed pixels"],
+    ]) {
+      const run=controls.find(r=>r.id===id)
+      const index=run?.groups.findIndex(g=>g.id===group && g.first)
+      if (index>=0) row.append(button(caption+" ↘","",()=>chooseRun(run,true,index)))
+    }
+    if (row.childElementCount) {
+      row.prepend(el("strong","","Deliberate edits"))
+      $("subtitle").after(row)
+    }
+  }
+  function readLink() {
+    const matched=location.hash.match(/^#([\w.-]+)\/([\w.-]+)$/)
+    const selected=matched && runs.find(r=>r.id===matched[1])
+    if (!selected) return false
+    const index=selected.groups.findIndex(g=>g.id===matched[2])
+    if (index<0) return false
+    chooseRun(selected,true,index)
+    return true
+  }
+  function remember(run,group) {
+    if (![run.id,group.id].every(id=>typeof id==="string" && /^[\w.-]+$/.test(id))) return
+    try {history.replaceState(null,"","#"+run.id+"/"+group.id)} catch {}
+  }
+  function readFrame(observed) {
+    const value=(observed?.pixels||observed)?.value
+    const bytes=value?.data?.values
+    const {width:w,height:h}=value||{}
+    if (![w,h].every(n=>Number.isInteger(n)&&n>0&&n<=32) ||
+      !Array.isArray(bytes)||bytes.length!==w*h*4||
+      !bytes.every(v=>Number.isInteger(v)&&v>=0&&v<=255)) return null
+    return {w,h,pixel(x,y){
+      if (x>=w||y>=h) return null
+      const i=(y*w+x)*4
+      return bytes.slice(i,i+4)
+    }}
+  }
+  function frames(g,body) {
+    if (!imageStudy) return
+    const first=g.first
+    const a=readFrame(first.before),b=readFrame(first.after)
+    if (!a || !b) return
+    const w=Math.max(a.w,b.w), h=Math.max(a.h,b.h)
+    const diffs=[]
+    for(let y=0;y<h;y++) for(let x=0;x<w;x++) {
+      if (String(a.pixel(x,y))!==String(b.pixel(x,y))) diffs.push(y*w+x)
+    }
+    if (!diffs.length) return
+    const panel=el("div","pixel-lab")
+    const intro=el("div","pixel-intro")
+    intro.append(el("strong","",diffs.length===1?"1 pixel differs":fmt(diffs.length)+" pixels differ"))
+    const check=el("input")
+    check.type="checkbox"
+    const transparency=el("label","")
+    transparency.append(check," Show transparency")
+    intro.append(transparency)
+    const pair=el("div","pixel-grid")
+    const selection=el("div","pixel-select")
+    const counter=el("span")
+    const range=el("input")
+    range.setAttribute("aria-label","Pixel position in row order")
+    range.type="range"
+    range.min="0"
+    range.max=String(w*h-1)
+    range.value=String(diffs[0])
+    const next=button("Next change →","",()=>{
+      range.value=String(diffs.find(i=>i>Number(range.value))??diffs[0])
+      draw()
+    })
+    selection.append(counter,range,next)
+    const panes=[a,b].map((frame,i)=>{
+      const pane=el("div","pixel-pane")
+      const side=i===0?"Original":"Edited"
+      pane.append(el("strong","",side+" · "+frame.w+" × "+frame.h))
+      const view=el("canvas")
+      view.width=32*w
+      view.height=32*h
+      if(w>=h) view.className="wide"
+      view.setAttribute("aria-label",side+" output, magnified")
+      view.setAttribute("role","img")
+      const sample=el("code")
+      pane.append(view,sample)
+      pair.append(pane)
+      view.addEventListener("click",event=>{
+        const box=view.getBoundingClientRect()
+        const cx=Math.floor((event.clientX-box.left)*w/box.width)
+        const cy=Math.floor((event.clientY-box.top)*h/box.height)
+        if(cx>=0&&cx<w&&cy>=0&&cy<h) {range.value=String(cy*w+cx);draw()}
+      })
+      return {frame,view,sample}
+    })
+    const detail=el("p","pixel-note")
+    detail.setAttribute("aria-live","polite")
+    function draw() {
+      const i=Number(range.value)
+      const x=i%w, y=Math.floor(i/w)
+      counter.textContent="("+x+", "+y+")"
+      range.setAttribute("aria-valuetext","Column "+x+", row "+y)
+      for (const {frame,view,sample} of panes) {
+        const c=view.getContext("2d")
+        c.clearRect(0,0,view.width,view.height)
+        for(let py=0;py<h;py++) for(let px=0;px<w;px++) {
+          const bytes=frame.pixel(px,py)
+          const left=px*32,top=py*32
+          if (!bytes) {
+            c.strokeStyle="#756b63"
+            c.lineWidth=1.25
+            c.beginPath()
+            c.moveTo(left+9,top+9);c.lineTo(left+23,top+23)
+            c.moveTo(left+23,top+9);c.lineTo(left+9,top+23)
+            c.stroke()
+            continue
+          }
+          const [r,g,b,alpha]=bytes
+          c.fillStyle="rgba("+[r,g,b,check.checked?alpha/255:1].join(",")+")"
+          c.fillRect(left,top,32,32)
+          c.strokeStyle="rgba(255,255,255,0.42)"
+          c.lineWidth=1
+          c.strokeRect(left+.5,top+.5,31,31)
+        }
+        c.strokeStyle="#191b1f"
+        c.lineWidth=4
+        c.strokeRect(32*x+3,32*y+3,26,26)
+        c.strokeStyle="white"
+        c.lineWidth=2
+        c.strokeRect(32*x+3,32*y+3,26,26)
+        const bytes=frame.pixel(x,y)
+        sample.textContent=bytes?"RGBA "+bytes.join(", "):"No pixel"
+      }
+      const left=a.pixel(x,y),right=b.pixel(x,y)
+      const note=!left||!right?"The dimensions changed. A cross marks a missing pixel.":
+        String(left)===String(right)?"The four bytes match at this position.":
+        left[3]===0&&right[3]===0?"The RGB bytes changed under zero alpha. Both pixels look transparent.":
+        "The outlined pixel has different bytes in the two frames."
+      detail.textContent=note+(check.checked?"":" The grid shows RGB at full opacity.")
+    }
+    check.onchange=range.oninput=draw
+    draw()
+    panel.append(intro,pair,selection,detail)
+    body.append(panel)
+  }
+  function overview() {
+    const n=main.length
+    const tests=main.filter(run=>run.tests)
+    const resolved=main.filter(run=>run.status==="same").length
+    const delta=main.filter(run=>run.status==="different").length
+    const heading = ["Rattle Time Machine","Ouroboros","Ouroboros · Rattle Time Machine"].includes(report.title)
+      ? agents?"Behavior across refactors":n?"Behavior comparison":"Control check"
+      : report.title
+    const complete=main.length===5 && main.every(r=>r.status==="same" && r.tests?.status==="pass" && r.groups.every(g=>g.checked===g.total && !g.different && !g.inconclusive))
+    $("title").textContent=imageStudy && complete?"Five refactors. No differences found.":heading
+    document.title=$("title").textContent+" · Ouroboros · Rattle Time Machine"
+    $("eyebrow").textContent=agents?"Refactor study":n?"Comparison report":"Control report"
+    $("subtitle").textContent=report.subtitle
+    studyTools()
+    const counts=$("counts")
+    if (n) {
+      count(counts,agents?"AI refactors":n===1?"Candidate":"Candidates",fmt(n))
+      if (tests.length) count(counts,"Public suite",fmt(tests.filter(run=>run.tests.status==="pass").length),fmt(tests.length))
+      else count(counts,"Matched runs",fmt(resolved))
+      count(counts,"With changes",fmt(delta),fmt(n))
+    }
+    const header=el("div","thead")
+    for (const name of ["Run","Public tests","Check groups","Checked","Differences","Result",""]) header.append(el("span","",name))
+    $("runs").append(header)
+    main.forEach(buildRow)
+    if (controls.length) {
+      $("runs").append(el("div","section-label","Control"+(controls.length>1?"s":"")+" · Excluded from totals"))
+      controls.forEach(buildRow)
+    }
+    const unresolved=main.filter(run=>run.status==="inconclusive"||run.groups.some(g=>g.inconclusive)).length
+    const warning=unresolved?fmt(unresolved)+(unresolved===1?" run has":" runs have")+" unresolved inputs. ":""
+    $("scope").textContent=warning+"Select a run or segment to inspect a check group. Checked counts completed comparisons. Unresolved inputs are excluded from differences."
+  }
+  function chooseRun(run,scroll=false,requested=null) {
+    currentRun=run
+    for (const [key,node] of runRows) node.setAttribute("aria-pressed",String(key===run))
+    const detail=$("detail")
+    detail.replaceChildren()
+    const top=el("div","spread"), name=el("div","title-group"), tools=el("div","tools")
+    const h=el("h2","",run.label)
+    h.id="current"
+    name.append(h,badge(run.status))
+    if (run.role==="control") name.append(el("span","tag",run.sha256===original.sha256?"Unchanged control":"Deliberate control"))
+    tools.append(button("Run record","outline",()=>publicTests(run)))
+    if (run.patch) tools.append(button("View patch","outline",()=>showPatch(run)))
+    top.append(name,tools)
+    const byline=el("div","byline")
+    byline.append("Compared with "+original.label,el("code","",original.sha256.slice(0,10)),"→",el("code","",run.sha256.slice(0,10)))
+    if (run.model) byline.append("· "+run.model)
+    const back=button("↑ All runs","to-runs",()=>{
+      try {history.replaceState(null,"",location.pathname+location.search)} catch {}
+      const heading=$("runsTitle")
+      heading.tabIndex=-1
+      heading.focus({preventScroll:true})
+      $("overview").scrollIntoView({block:"start"})
+    })
+    if (runs.length>1) tools.prepend(back)
+    detail.append(top,byline)
+    if (run.note) detail.append(el("p","note",run.note))
+    if (run.groups.length) {
+      const explorer=el("div","explorer")
+      const rail=el("div","rail"), list=el("div","groups")
+      const header=el("div","group-title")
+      header.append(title("Check groups"),el("span","",fmt(run.groups.length)))
+      const menu=el("select","group-select")
+      menu.setAttribute("aria-label","Choose a group")
+      const body=el("div","detail-body")
+      body.id="group-body"
+      for (const [index,g] of run.groups.entries()) {
+        const b=button("","group",()=>selectGroup(index))
+        const block=el("span","",g.title)
+        const unresolved=g.inconclusive?" · "+fmt(g.inconclusive)+" unresolved":""
+        const result=g.different?fmt(g.different)+" different":g.checked?fmt(g.checked)+" matched":"None checked"
+        block.append(el("small","",result+unresolved))
+        b.append(el("i",status(g)),block)
+        list.append(b)
+        menu.append(new Option(g.title+" · "+label[status(g)],String(index)))
+      }
+      menu.onchange=()=>selectGroup(Number(menu.value))
+      rail.append(header,list,menu)
+      explorer.append(rail,body)
+      detail.append(explorer)
+      let initial=run.groups.findIndex(g=>g.different>0)
+      if (initial<0) initial=run.groups.findIndex(g=>g.inconclusive>0)
+      selectGroup(requested??Math.max(0,initial),scroll)
+    } else detail.append(el("p","note","No group results were recorded for this run."))
+    if (scroll) {
+      detail.focus({preventScroll:true})
+      detail.scrollIntoView({block:"start"})
+    }
+    $("live").textContent="Selected "+run.label
+  }
+  function firstChange(a,b,path="$",depth=0) {
+    if (Object.is(a,b)) return null
+    if (depth>=32 || !a || !b || typeof a!=="object" || typeof b!=="object" || Array.isArray(a)!==Array.isArray(b))
+      return {path,a,b}
+    const keys=new Set([...Object.keys(a),...Object.keys(b)])
+    for (const key of keys) {
+      const child=path+(Array.isArray(a)?"["+key+"]":/^[a-zA-Z_$][\w$]*$/.test(key)?"."+key:"["+JSON.stringify(key)+"]")
+      const ownA=Object.prototype.hasOwnProperty.call(a,key)
+      const ownB=Object.prototype.hasOwnProperty.call(b,key)
+      if (!ownA || !ownB) return {path:child,a:ownA?a[key]:undefined,b:ownB?b[key]:undefined}
+      const found=firstChange(a[key],b[key],child,depth+1)
+      if (found) return found
+    }
+    return null
+  }
+  function pair(a,b) {
+    const panes=el("div","panes")
+    const description=value=>value===undefined?"(absent)":JSON.stringify(value,null,2)
+    panes.append(box("Before · "+original.label,description(a),"before",false),
+                 box("After · "+currentRun.label,description(b),"after",false))
+    return panes
+  }
+  function witness(g,body) {
+    const first=g.first
+    const position=first.index
+    const ordered=g.kind==="exhaustive"&&!g.inconclusive && g.checked===g.total && !report.subtitle?.startsWith("Replay of ")
+    body.append(title(ordered?"First difference in the domain":"First observed difference"),
+      el("p","caption","Case index "+fmt(position)+" in the declared order, counting from zero. Smaller inputs may exist outside the cases checked."))
+    if (imageStudy && currentRun.role==="control" && currentRun.id==="resize-floor" && g.id==="resize" && first.index===83) {
+      body.append(el("p","lesson","A 2 × 1 crop at width 3 needs a height of 1.5. The original rounds up to two rows. The edit drops the second row."))
+    } else if (imageStudy && currentRun.role==="control" && currentRun.id==="dither-transpose" && g.id==="trace" && first.index===507) {
+      body.append(el("p","lesson","At zero strength the trace selects a new target color, while the output stays the same. Open Async transforms to see a changed frame."))
+    }
+    frames(g,body)
+    const isExcerpt=first.before?.$type==="excerpt"&&first.after?.$type==="excerpt"
+    let change
+    if (isExcerpt) {
+      const path=first.before.path.map(key=>typeof key==="number"?"["+key+"]":"."+key).join("")
+      const field=v=>v.value!==undefined?v.value:v.text??v.preview
+      change={path:"$"+path,a:field(first.before),b:field(first.after)}
+      body.append(el("p","caption","These large observations are excerpted. Compare the retained values or replay the input for the complete result."))
+    } else {
+      change=firstChange(first.before,first.after)
+    }
+    const onlyField=change && (isExcerpt||change.path!=="$")
+    if (imageStudy && g.id==="resize" && first.before?.plan?.value?.height!==first.after?.plan?.value?.height) {
+      change={path:"$.plan.value.height",a:first.before.plan.value.height,b:first.after.plan.value.height}
+    }
+    if (onlyField) {
+      const location=el("p","caption","Changed field ")
+      location.append(el("code","",change.path))
+      body.append(location,pair(change.a,change.b))
+    } else body.append(pair(first.before,first.after))
+    body.append(box("Input · "+g.id+":"+first.index,JSON.stringify(first.input,null,2)))
+    if (onlyField) {
+      const raw=el("details")
+      raw.append(el("summary","",isExcerpt?"Excerpts and hashes":"Full observations"),pair(first.before,first.after))
+      body.append(raw)
+    }
+    body.append(box("Replay command",first.replay,"command"))
+    body.append(el("p","caption","Review the command first. Replay executes the selected implementations on your machine."))
+  }
+  function selectGroup(index,saveLink=true) {
+    const group=currentRun.groups[index]
+    if(saveLink) remember(currentRun,group)
+    const body=$("group-body")
+    const list=document.querySelector(".groups")
+    const chosen=list.children[index]
+    for (const b of list.children) b.setAttribute("aria-pressed",String(b===chosen))
+    document.querySelector(".group-select").value=String(index)
+    if (chosen.offsetTop-list.offsetTop<list.scrollTop || chosen.offsetTop-list.offsetTop+chosen.offsetHeight>list.scrollTop+list.clientHeight)
+      list.scrollTop=Math.max(0,chosen.offsetTop-list.offsetTop-20)
+    body.replaceChildren()
+    const head=el("div","title-group")
+    head.append(title(group.title),el("span","tag",group.kind==="exhaustive"?"Exhaustive":"Sampled"))
+    body.append(head,el("p","caption",group.domain))
+    const order=el("p","caption")
+    order.append(el("strong","","Order · "),group.order)
+    body.append(order)
+    const stats=el("dl","stats")
+    for (const [name,key] of [["Planned","total"],["Checked","checked"],["Different","different"],["Unresolved","inconclusive"]])
+      count(stats,name,key==="different"&&group.checked===0?"—":fmt(group[key]))
+    body.append(stats)
+    const state=status(group)
+    const statement=el("div","statement "+state)
+    const lines=el("div")
+    const meaning = state==="different"?"Observed outputs differ":
+      state==="same"?"All checked observations match":"Comparison incomplete"
+    lines.append(el("strong","",meaning))
+    if (group.inconclusive) lines.append(text(fmt(group.inconclusive)+" planned inputs have no conclusive result."))
+    if (state==="same") lines.append(text("This result covers the stated "+(group.kind==="sampled"?"sample":"finite domain")+" only."))
+    if (state==="different") lines.append(text("Review both observations to decide whether the change was intended."))
+    statement.append(el("i",state),lines)
+    body.append(statement)
+    if (group.note) body.append(el("p","note",group.note))
+    if (group.first) witness(group,body)
+    else if (group.different>0) body.append(text("The recorded result contains no replayable witness."))
+    const other=currentRun.groups.findIndex(g=>g.different>0 && g!==group)
+    if (other!==-1) {
+      let next=currentRun.groups.findIndex((g,i)=>i>index && g.different>0)
+      if (next===-1) next=other
+      body.append(button("Next differing group →","outline",()=>selectGroup(next)))
+    }
+    $("live").textContent=group.title+" · "+label[state]
+  }
+  $("save").onclick=()=>save(JSON.stringify(report,null,2)+"\n","time-machine.json","application/json")
+  $("method").onclick=method
+  $("source").onclick=hashes
+  $("close").onclick=()=>$("dialog").close()
+  overview()
+  if (!readLink()) chooseRun(main.find(r=>r.status==="different")||main[0]||controls[0])
+  window.addEventListener("hashchange",readLink)
+})()
+</script>
+</body>
+</html>

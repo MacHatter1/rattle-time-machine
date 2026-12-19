@@ -1,0 +1,25 @@
+{
+  "id": "02",
+  "label": "Run 02",
+  "role": "agent",
+  "model": "gpt-6.3-astra",
+  "settings": "Persistent effort. Instructions allowed six minutes and 20 tool calls.",
+  "node": "v24.22.1",
+  "tests": {
+    "status": "pass",
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "command": "node --test --test-reporter=tap test/core.test.js",
+    "exitCode": 0
+  },
+  "sha256": "2bd93274c9c5d65dd78e2680b5e6f5d88e533f2edce59bab8eb6a660562c1da3",
+  "patchSha256": "e3997b2ea5d7a5f030c5a0e96fc9b231a4f5aa287a0a47187b110f1769f18b49",
+  "tapSha256": "54344c50f566aa5bcade02006ff6428c59a5ab55b5567cc1f0d827b00d00a70c",
+  "promptSha256": "673fc2b779c07c6360499ea1a76a1b79b35c96b5ef0eb2d04fdb9ba715eadca2",
+  "briefSha256": "c4a5702558cc665a3684afc755a04cc62a86098cea943593cb2c038ca69e0ff5",
+  "changedFiles": [
+    "lib/index.js"
+  ],
+  "note": "Shared channel and palette rules include a palette index for dithering. The renderer selects a row writer for each transformation."
+}

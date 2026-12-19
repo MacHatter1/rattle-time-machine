@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-{{css_digest}}'; script-src 'sha256-{{js_digest}}'; img-src data:">
+<title>Ouroboros · Rattle Time Machine</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%23262941%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23d2dff8%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23fff0ce%22%20d%3D%22M113%2022a56%2056%200%201%200%20.1%200z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%2028a51%2051%200%201%201-10%201%22%20stroke-width%3D%2235%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%2028a51%2051%200%201%201-10%201%22%20stroke%3D%22%238881f4%22%20stroke-width%3D%2227%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M156%2047a51%2051%200%201%201-92%2028%22%20stroke-width%3D%229%22%20stroke-dasharray%3D%222%2017%22%20stroke%3D%22%235048b3%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M76%2057Q69%2021%20103%2012l28%204q12%207%209%2021l-18%209q-24%200-28%2014%22%20fill%3D%22%238881f4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M142%2031l-15%205h-9m12-10h1%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22104%22%20cy%3D%2229%22%20r%3D%2210%22%20fill%3D%22%23ffed9a%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23262941%22%20stroke%3D%22none%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M115%2057v22l17%209%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2279%22%20r%3D%224%22%20fill%3D%22%23262941%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m40%2063-15%2014%2015%2015M22%2063%207%2077l15%2015m176-29-15%2014%2015%2015m19-29-15%2014%2015%2015%22%20stroke-width%3D%226%22%2F%3E%0A%3C%2Fsvg%3E">
+<style>{{css}}</style>
+</head>
+<body>
+<noscript>This offline explorer needs JavaScript to display the report.</noscript>
+<a class="jump" href="#detail">Skip to selected comparison</a>
+<header>
+  <div class="wrap top">
+    <div class="brand">
+      <svg class="clock" aria-hidden="true" width="42" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#262941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+  <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#d2dff8"/>
+  <path fill="#fff0ce" d="M113 22a56 56 0 1 0 .1 0z"/>
+  <path d="M116 28a51 51 0 1 1-10 1" stroke-width="35"/>
+  <path d="M116 28a51 51 0 1 1-10 1" stroke="#8881f4" stroke-width="27"/>
+  <path d="M156 47a51 51 0 1 1-92 28" stroke-width="9" stroke-dasharray="2 17" stroke="#5048b3"/>
+  <path d="M76 57Q69 21 103 12l28 4q12 7 9 21l-18 9q-24 0-28 14" fill="#8881f4"/>
+  <path d="M142 31l-15 5h-9m12-10h1"/>
+  <circle cx="104" cy="29" r="10" fill="#ffed9a"/><circle cx="108" cy="30" r="5" fill="#262941" stroke="none"/>
+  <path d="M115 57v22l17 9" stroke-width="5"/>
+  <circle cx="115" cy="79" r="4" fill="#262941"/>
+  <path d="m40 63-15 14 15 15M22 63 7 77l15 15m176-29-15 14 15 15m19-29-15 14 15 15" stroke-width="6"/>
+</svg>
+      <span>Ouroboros</span><span class="descriptor">Rattle Time Machine</span>
+    </div>
+    <div class="actions">
+      <button id="method"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6m-6 3h6m-6 3h4"/></svg>Method</button>
+      <button id="save" class="solid" aria-label="Save JSON"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Save JSON</span></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="overview">
+  <div class="intro">
+    <div>
+      <div class="eyebrow" id="eyebrow">Behavior comparison</div>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+    </div>
+    <dl id="counts"></dl>
+  </div>
+  <section aria-labelledby="runsTitle">
+    <div class="spread">
+      <h2 id="runsTitle">Run comparison</h2>
+      <div class="legend">
+        <span><i class="same"></i>Matched</span>
+        <span><i class="different"></i>Different</span>
+        <span><i class="inconclusive"></i>Unresolved</span>
+      </div>
+    </div>
+    <div id="runs"></div>
+    <p id="scope" class="muted"></p>
+  </section>
+  <section id="detail" tabindex="-1" aria-labelledby="current"></section>
+</main>
+<footer class="wrap">
+  <p>Ouroboros <span>· Rattle Time Machine</span></p>
+  <a href="https://github.com/MacHatter1/rattle-time-machine">GitHub ↗</a>
+  <button id="source">Inspect file hashes <span aria-hidden="true">↗</span></button>
+</footer>
+<dialog id="dialog" aria-labelledby="dialog-title">
+  <div class="dialog-bar">
+    <h2 id="dialog-title"></h2>
+    <button aria-label="Close" id="close"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 5l10 10M5 15 15 5"/></svg></button>
+  </div>
+  <div id="dialog-body" tabindex="0"></div>
+</dialog>
+<div class="sr" id="live" aria-live="polite"></div>
+<script type="application/json" id="data">{{data}}</script>
+<script>{{js}}</script>
+</body>
+</html>

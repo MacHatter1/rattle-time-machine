@@ -1,0 +1,25 @@
+{
+  "id": "01",
+  "label": "Run 01",
+  "role": "agent",
+  "model": "gpt-6.3-astra",
+  "settings": "Persistent effort. Instructions allowed six minutes and 20 tool calls.",
+  "node": "v24.22.1",
+  "tests": {
+    "status": "pass",
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "command": "node --test --test-reporter=tap test/core.test.js",
+    "exitCode": 0
+  },
+  "sha256": "afa2303701d739c080c75690b712789a5eb0629139a4c1040041994195a6d42c",
+  "patchSha256": "b639d97b4ccbadff9f233a5e89c3ecfe55a0b5af216328750b0e15326bb0e7d7",
+  "tapSha256": "400e5b684f4e32e37675b7bbce1997e5e0546ed4c9cd16a50c8fea488da3293f",
+  "promptSha256": "673fc2b779c07c6360499ea1a76a1b79b35c96b5ef0eb2d04fdb9ba715eadca2",
+  "briefSha256": "c4a5702558cc665a3684afc755a04cc62a86098cea943593cb2c038ca69e0ff5",
+  "changedFiles": [
+    "lib/index.js"
+  ],
+  "note": "An ordered list of scalar rules feeds a compiled row writer and direct evaluation in the pixel inspector."
+}

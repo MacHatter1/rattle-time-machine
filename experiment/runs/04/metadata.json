@@ -1,0 +1,25 @@
+{
+  "id": "04",
+  "label": "Run 04",
+  "role": "agent",
+  "model": "gpt-6.3-astra",
+  "settings": "Persistent effort. Instructions allowed six minutes and 20 tool calls.",
+  "node": "v24.22.1",
+  "tests": {
+    "status": "pass",
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "command": "node --test --test-reporter=tap test/core.test.js",
+    "exitCode": 0
+  },
+  "sha256": "0095a1b6bdca49c2aa2c00a556ecabffa784f8bc622230fa52ad1472a5536e4b",
+  "patchSha256": "f4c328e39aec6ab8bee82616327a4bd327c8c064e20ec976035056c4a9db0185",
+  "tapSha256": "c339a456940a48e0b197dd5a60656440b3dd87c4161fd5859f353d7dfe14533c",
+  "promptSha256": "673fc2b779c07c6360499ea1a76a1b79b35c96b5ef0eb2d04fdb9ba715eadca2",
+  "briefSha256": "c4a5702558cc665a3684afc755a04cc62a86098cea943593cb2c038ca69e0ff5",
+  "changedFiles": [
+    "lib/index.js"
+  ],
+  "note": "Channel and tone rules feed one table builder. The renderer selects a point or tone row function outside the pixel loop."
+}

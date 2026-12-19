@@ -1,0 +1,25 @@
+{
+  "id": "05",
+  "label": "Run 05",
+  "role": "agent",
+  "model": "gpt-6.3-astra",
+  "settings": "Persistent effort. Instructions allowed six minutes and 20 tool calls.",
+  "node": "v24.22.1",
+  "tests": {
+    "status": "pass",
+    "passed": 12,
+    "failed": 0,
+    "total": 12,
+    "command": "node --test --test-reporter=tap test/core.test.js",
+    "exitCode": 0
+  },
+  "sha256": "13523abbecfa8ef5e7c0fe1b3f282b4652b021699fa52ab281712fb1d9b51a20",
+  "patchSha256": "cd53beaaa715a4f6c08fcaebb67d1f849ddd121bb05bad421c4cf1699d2e1c16",
+  "tapSha256": "c0003cc4500a3401a1346c38d8db77eb7d83c9b636b58eafd3ad3e2e3d38bdad",
+  "promptSha256": "673fc2b779c07c6360499ea1a76a1b79b35c96b5ef0eb2d04fdb9ba715eadca2",
+  "briefSha256": "c4a5702558cc665a3684afc755a04cc62a86098cea943593cb2c038ca69e0ff5",
+  "changedFiles": [
+    "lib/index.js"
+  ],
+  "note": "The registry supplies channel, tone and index functions. The renderer chooses a copy path or an effect loop for the frame."
+}

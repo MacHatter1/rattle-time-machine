@@ -4,6 +4,8 @@
 *.jpg binary
 *.woff2 binary
 demo.html linguist-generated=true
-experiment/runs/**/change.patch -text
-experiment/runs/**/public.tap text eol=lf
 experiment/results.json linguist-generated=true
+# Keep the original unified diff context lines and verbatim TAP output.
+experiment/runs/**/change.patch -text -whitespace
+experiment/runs/**/public.tap -text -whitespace
+experiment/original.tap -text -whitespace
