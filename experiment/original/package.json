@@ -1,0 +1,13 @@
+{
+  "name": "rattle-image-core",
+  "private": true,
+  "license": "MIT",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test test/core.test.js"
+  }
+}
