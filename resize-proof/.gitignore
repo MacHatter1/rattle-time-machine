@@ -1,0 +1,3 @@
+# Bazel outputs include symlinks which a directory-only pattern can miss.
+/bazel-*
+/heights.txt

@@ -1,0 +1,16 @@
+//! Runtime bridge for the separate, small-domain JavaScript comparison.
+#![dialect(Rust)]
+
+fn main() {
+    for width in 1..17u16 {
+        for height in 1..17u16 {
+            for target in 1..17u16 {
+                // Establish the library precondition at the call site.
+                if width > 0 && height > 0 && target > 0 {
+                    let rows = resize::rows(width, height, target);
+                    println!("{} {} {} {}", width, height, target, rows);
+                }
+            }
+        }
+    }
+}

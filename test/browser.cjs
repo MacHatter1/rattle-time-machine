@@ -95,6 +95,33 @@ async function main(){
         await page.keyboard.press('Escape')
       }
     }
+    const story = pathToFileURL(path.resolve(__dirname, '../resize-proof/index.html')).href
+    for (const width of [1320, 906, 820, 390, 320]) {
+      await page.setViewportSize({ width, height: 880 })
+      await page.goto(story)
+      await fits('Missing row')
+      assert.equal(await page.innerText('#original-size'), '3 × 2')
+      assert.equal(await page.innerText('#changed-size'), '3 × 1')
+      assert.match(await page.innerText('#relation'), /1.5 < 1.5/)
+      assert.equal(await page.locator('#choices .lost').count(), 7)
+      if (width === 1320 || width === 320) await audit('Resize decision')
+      await btn('Hide the error').click()
+      assert.match(await page.innerText('#reason'), /minimum hides/)
+      assert.equal(await page.innerText('#badge'), 'Same height')
+      await btn('Exact fit').click()
+      assert.equal(await page.innerText('#changed-size'), '4 × 2')
+      await page.locator('#target').press('ArrowRight')
+      assert.equal(await page.innerText('#changed-size'), '5 × 2')
+      assert.equal(await page.innerText('#original-size'), '5 × 3')
+      await page.locator('#choices button').last().click()
+      assert.ok(page.url().endsWith('#2/1/16'))
+      await page.goto(story + '#1/16/16')
+      await page.waitForFunction(() => document.getElementById('original-size').textContent === '16 × 256')
+      await fits('Tall resize')
+      await page.goto(story + '#0/17/bad')
+      await page.waitForFunction(() => document.getElementById('original-size').textContent === '3 × 2')
+      await page.goto(story + '#2/1/3')
+    }
     // A report generated from user-supplied strings must keep them inert.
     const unsafeText='</script><img src=x onerror="throw Error(1)">'
     const candidate={...data.runs[0],role:'candidate',label:unsafeText,status:'inconclusive',groups:[],note:unsafeText}

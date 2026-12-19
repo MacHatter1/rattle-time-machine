@@ -1,0 +1,18 @@
+//! Infer the row count before applying output size limits.
+//! For an exact height x, round to the nearest integer, ties up, then clamp to 1.
+
+#[total]
+pub fn rows(width: u16, height: u16, target: u16) -> u64
+    requires { 0 < width × 0 < height × 0 < target }
+    ensures exact { result ≡ max 1 ((2 * height * target + width) / (2 * width)) }
+    ensures positive { 0 < result }
+    // x must be strictly below result + 1/2. This excludes rounding a tie down.
+    ensures upper { 2 * height * target < 2 * width * result + width }
+    // x may equal result - 1/2. The lower bound is waived at the one-row clamp.
+    ensures lower { 1 < result → 2 * width * result ≤ 2 * height * target + width }
+{
+    let w = width as u64;
+    let twice = 2 * (height as u64) * (target as u64);
+    let nearest = (twice + w) / (2 * w);
+    if nearest == 0 { 1 } else { nearest }
+}

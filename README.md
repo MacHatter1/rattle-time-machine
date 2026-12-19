@@ -8,6 +8,16 @@ Then we tried two deliberate edits. Both passed the same tests. One dropped a ro
 
 [![A comparison of five independent refactors, followed by a deliberate resize edit and changes to individual pixel values](docs/demo.gif)](https://machatter1.github.io/rattle-time-machine/)
 
+### What did Rattle actually prove?
+
+[Explore the missing row ↗](https://machatter1.github.io/rattle-time-machine/resize-proof/) · [Read the native proof](resize-proof/README.md) · [Replay the frozen experiment](#reproduce-the-study)
+
+A 2 × 1 image resized to width 3 needs a height of 1.5. The original rounds up to two rows. Our deliberate edit rounds down to one. Both pass the public tests.
+
+After the experiment, we wrote a [native Rattle function](resize-proof/src/lib.rt) for this decision. Rattle checked the nearest-row rule, upward ties and one-row minimum for all positive 16-bit input dimensions. Changing the implementation to round down failed two proof obligations.
+
+We then compared the compiled function with JavaScript on all 4,096 combinations of source width, source height and requested width from 1 through 16. The original and all five refactors agreed on every height. The intentional edit lost a row in 1,291 cases. This follow-up overlaps the original suite. Its counts are separate and the proof covers only the native arithmetic.
+
 ## Compare your own code
 
 Ouroboros is a differential testing CLI for deterministic JavaScript. It calls the original and the revision in separate Node processes and compares what they return or throw. The default domain is every integer from 0 to 255. Supply a suite to check frames, packets, records or asynchronous functions.

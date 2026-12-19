@@ -10,3 +10,4 @@ experiment/results.json linguist-generated=true
 experiment/runs/**/change.patch -text -whitespace
 experiment/runs/**/public.tap -text -whitespace
 experiment/original.tap -text -whitespace
+resize-proof/recording.js linguist-generated=true

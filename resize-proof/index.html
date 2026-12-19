@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <title>The missing row · Ouroboros</title>
+  <meta name="description" content="Both versions passed 12 public tests. See why changing one rounding rule can drop a row, and which part Rattle proved.">
+  <meta property="og:title" content="The missing row · Ouroboros">
+  <meta property="og:description" content="A deliberate one-line edit passed the tests. Inspect 4,096 resize decisions against a checked Rattle reference.">
+  <meta property="og:image" content="https://machatter1.github.io/rattle-time-machine/resize-proof/preview.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../docs/icon.svg">
+  <link rel="stylesheet" href="story.css">
+  <script defer src="recording.js"></script>
+  <script defer src="story.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <a href="../demo.html" class="brand"><img width="38" height="38" alt="" src="../docs/icon.svg">Ouroboros</a>
+    <nav aria-label="Project"><a href="../demo.html">Five-run study</a><a href="https://github.com/MacHatter1/rattle-time-machine/tree/main/resize-proof">GitHub ↗</a></nav>
+  </div>
+</header>
+<main class="wrap">
+  <div class="intro">
+    <span class="cap">Follow-up · Resize arithmetic</span>
+    <h1>The missing row</h1>
+    <p>A deliberate edit replaced <code>round</code> with <code>floor</code>. Both versions passed all 12 public tests. None of the five AI refactors made this mistake.</p>
+  </div>
+  <noscript>Enable JavaScript to explore the captured data, or read the proof notes on GitHub.</noscript>
+  <section class="workspace" aria-label="Explore recorded image heights">
+    <div class="controls">
+      <h2>Pick a size</h2>
+      <div class="sliders">
+        <div><label for="width">Source width</label><output id="width-number" for="width">2</output>
+          <input id="width" type="range" min="1" max="16" value="2"></div>
+        <div><label for="height">Source height</label><output id="height-number" for="height">1</output>
+          <input id="height" type="range" min="1" max="16" value="1"></div>
+        <div><label for="target">New width</label><output id="target-number" for="target">3</output>
+          <input id="target" type="range" min="1" max="16" value="3"></div>
+      </div>
+      <div class="examples" role="group" aria-label="Examples">
+        <button id="tie">Lose a row</button>
+        <button id="masked">Hide the error</button>
+        <button id="fit">Exact fit</button>
+      </div>
+    </div>
+    <div class="comparison">
+      <div class="row">
+        <h2 id="decision">Ideal height</h2>
+        <span class="badge" id="badge" role="status"></span>
+      </div>
+      <div class="plots">
+        <figure>
+          <figcaption><b>Original</b><code>round</code></figcaption>
+          <div class="surface"><svg id="original" role="img" aria-label="Original output dimensions"></svg></div>
+          <div class="size" id="original-size"></div>
+        </figure>
+        <figure>
+          <figcaption><b>Deliberate edit</b><code>floor</code></figcaption>
+          <div class="surface"><svg id="changed" role="img" aria-label="Edited output dimensions"></svg></div>
+          <div class="size" id="changed-size"></div>
+        </figure>
+      </div>
+      <p id="reason" aria-live="polite"></p>
+      <p class="hint">Each square represents a pixel. Colors illustrate the grid. <a href="../demo.html#resize-floor/resize">See the original pixel values ↗</a></p>
+    </div>
+  </section>
+  <section class="range" aria-labelledby="width-title">
+    <div class="row">
+      <h2 id="width-title">Try every new width</h2>
+      <span class="hint" id="width-count"></span>
+    </div>
+    <div class="choices" role="group" aria-label="Choose the new width" id="choices"></div>
+    <div class="key"><span>Same height</span><span>One row shorter</span></div>
+  </section>
+  <section class="evidence">
+    <div>
+      <span class="cap">Formal proof · Native Rattle</span>
+      <h2>How close is close enough?</h2>
+      <p>Resize to the nearest whole row, round ties upward and keep at least one row. For any positive 16-bit dimensions, Rattle checked the native result against that rule. It rejected the floor edit under the same contract.</p>
+      <div id="relation" class="relation"></div>
+      <p id="clause"></p>
+      <a href="https://github.com/MacHatter1/rattle-time-machine/blob/main/resize-proof/src/lib.rt">Read the contract ↗</a>
+    </div>
+    <div>
+      <span class="cap">Bounded comparison · JavaScript</span>
+      <h2>What did the runs actually do?</h2>
+      <p>We checked every combination of source width, source height and new width from 1 to 16 against the compiled Rattle function. The table counts changed heights.</p>
+      <table>
+        <caption class="sr">Comparison with the native reference</caption>
+        <tbody>
+          <tr><th scope="row">Original</th><td>0 / 4,096</td></tr>
+          <tr><th scope="row">Each of five AI refactors</th><td>0 / 4,096</td></tr>
+          <tr><th scope="row">Deliberate floor edit</th><td>1,291 / 4,096</td></tr>
+        </tbody>
+      </table>
+      <p>The browser replays recorded heights. This follow-up overlaps the earlier study and gives no general proof of JavaScript equivalence.</p>
+      <a href="https://github.com/MacHatter1/rattle-time-machine/tree/main/resize-proof#reproduce-the-comparison">Reproduce the comparison ↗</a>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="../demo.html">← Back to the original study</a>
+  <a href="https://github.com/MacHatter1/rattle-time-machine">Rattle Time Machine on GitHub ↗</a>
+</footer>
+</body>
+</html>

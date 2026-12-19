@@ -1,0 +1,3 @@
+module(name = "ouroboros_resize")
+
+bazel_dep(name = "rattle")

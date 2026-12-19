@@ -39,3 +39,26 @@ jobs:
       - run: npm run test:browser
         env:
           BROWSER: ${{ matrix.engine }}
+
+  native-resize:
+    if: github.event_name == 'push' && github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: rattle-tools/setup-rattle@04c1b83591a5d5435658aaa8b92043b7b97a53cb # v1
+        with:
+          version: '0.1.0'
+          sha256: '94dc2f19f27feeee0e90350d67dbfc0f532b18d9d28e5c50a3641145bb983963'
+          cache: 'false'
+      - name: Check the native height contract and compare the recorded 4,096 cases
+        working-directory: resize-proof
+        run: |
+          bazel build --jobs=3 //:resize //emit:heights
+          node check.cjs --check
