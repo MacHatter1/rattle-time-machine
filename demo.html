@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-p2r0kq+fliseKN62l1M22QhE4CwBWkrqBck2Tgq2xps='; script-src 'sha256-VJOXHDKja+kgGL/Ur6S7jgQddNLUmvRG/l0S0QgFlVE='; img-src data:">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-rfclwSFjDH1avKRYQ8MErPHtDBVgIGF6qA/fsooMMOY='; script-src 'sha256-VJOXHDKja+kgGL/Ur6S7jgQddNLUmvRG/l0S0QgFlVE='; img-src data:">
 <title>Ouroboros · Rattle Time Machine</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%22-11%20-48%20252%20252%22%20fill%3D%22none%22%20stroke%3D%22%23262941%22%20stroke-width%3D%224%22%20stroke-linejoin%3D%22round%22%20stroke-linecap%3D%22round%22%3E%0A%20%20%3Crect%20x%3D%22-10%22%20y%3D%22-47%22%20width%3D%22250%22%20height%3D%22250%22%20rx%3D%2260%22%20stroke%3D%22none%22%20fill%3D%22%23d2dff8%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22%23fff0ce%22%20d%3D%22M113%2022a56%2056%200%201%200%20.1%200z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%2028a51%2051%200%201%201-10%201%22%20stroke-width%3D%2235%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M116%2028a51%2051%200%201%201-10%201%22%20stroke%3D%22%238881f4%22%20stroke-width%3D%2227%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M156%2047a51%2051%200%201%201-92%2028%22%20stroke-width%3D%229%22%20stroke-dasharray%3D%222%2017%22%20stroke%3D%22%235048b3%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M76%2057Q69%2021%20103%2012l28%204q12%207%209%2021l-18%209q-24%200-28%2014%22%20fill%3D%22%238881f4%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M142%2031l-15%205h-9m12-10h1%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22104%22%20cy%3D%2229%22%20r%3D%2210%22%20fill%3D%22%23ffed9a%22%2F%3E%3Ccircle%20cx%3D%22108%22%20cy%3D%2230%22%20r%3D%225%22%20fill%3D%22%23262941%22%20stroke%3D%22none%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M115%2057v22l17%209%22%20stroke-width%3D%225%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%22115%22%20cy%3D%2279%22%20r%3D%224%22%20fill%3D%22%23262941%22%2F%3E%0A%20%20%3Cpath%20d%3D%22m40%2063-15%2014%2015%2015M22%2063%207%2077l15%2015m176-29-15%2014%2015%2015m19-29-15%2014%2015%2015%22%20stroke-width%3D%226%22%2F%3E%0A%3C%2Fsvg%3E">
 <style>:root{
@@ -290,6 +290,11 @@ footer{flex-wrap:wrap}
   .pixel-select input{min-width:86px}
   .pixel-select button{min-height:36px}
 }
+header a.brand{color:inherit;text-decoration:none}
+header a.brand:focus-visible{outline:2px solid currentColor;outline-offset:4px;border-radius:4px}
+header a.brand .repo-label{display:inline-block;white-space:nowrap;margin-left:4px;padding:2px 0 2px 14px;border-left:1px solid color-mix(in srgb,currentColor 23%,transparent);font:500 12px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;letter-spacing:0;opacity:.86}
+header a.brand:hover .repo-label{opacity:1;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:783px){header a.brand .repo-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;border:none;padding:0}}
 </style>
 </head>
 <body>
@@ -297,7 +302,7 @@ footer{flex-wrap:wrap}
 <a class="jump" href="#detail">Skip to selected comparison</a>
 <header>
   <div class="wrap top">
-    <div class="brand">
+    <a class="brand" href="https://github.com/MacHatter1/rattle-time-machine" target="_blank" rel="noopener noreferrer" title="Ouroboros on GitHub">
       <svg class="clock" aria-hidden="true" width="42" height="42" xmlns="http://www.w3.org/2000/svg" viewBox="-11 -48 252 252" fill="none" stroke="#262941" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
   <rect x="-10" y="-47" width="250" height="250" rx="60" stroke="none" fill="#d2dff8"/>
   <path fill="#fff0ce" d="M113 22a56 56 0 1 0 .1 0z"/>
@@ -311,8 +316,7 @@ footer{flex-wrap:wrap}
   <circle cx="115" cy="79" r="4" fill="#262941"/>
   <path d="m40 63-15 14 15 15M22 63 7 77l15 15m176-29-15 14 15 15m19-29-15 14 15 15" stroke-width="6"/>
 </svg>
-      <span>Ouroboros</span><span class="descriptor">Rattle Time Machine</span>
-    </div>
+      <span>Ouroboros</span><span class="descriptor">Rattle Time Machine</span> <span class="repo-label">GitHub <span aria-hidden="true">↗</span></span></a>
     <div class="actions">
       <button id="method"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 3h12v14H4zM7 7h6m-6 3h6m-6 3h4"/></svg>Method</button>
       <button id="save" class="solid" aria-label="Save JSON"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v11m-4-4 4 4 4-4M3 13v4h14v-4"/></svg><span>Save JSON</span></button>

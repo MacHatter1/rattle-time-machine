@@ -90,3 +90,7 @@ With Node and Git installed, the second command checks the [pinned inputs](exper
 For browser development, run `npm ci --ignore-scripts`, `npx playwright install chromium` and `npm run test:browser`. CI also exercises Firefox and WebKit.
 
 Independent community project under the [MIT license](LICENSE). The bundled image processor retains its [original license](experiment/original/LICENSE).
+
+---
+
+[Three-step tour](https://machatter1.github.io/rattle-arcade/guide/#time-machine/1) · [Rattle Field Guide](https://machatter1.github.io/rattle-arcade/guide/) · [Related project · Sunbeam (Rattle Image)](https://github.com/MacHatter1/rattle-image)
